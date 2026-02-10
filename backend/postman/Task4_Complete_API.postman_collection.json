@@ -1,0 +1,674 @@
+{
+  "info": {
+    "_postman_id": "task4-complete-api",
+    "name": "FIS Learning - Task 4 (Courses & Study Management)",
+    "description": "Complete API collection for Course Management, Study Plans, and Study Tasks modules",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Courses",
+      "item": [
+        {
+          "name": "Create Course",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.environment.set('course_id', jsonData.course.id);",
+                  "    pm.test('Course created successfully', function() {",
+                  "        pm.expect(jsonData.course).to.have.property('id');",
+                  "        pm.expect(jsonData.course).to.have.property('title');",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Mathematics 101\",\n    \"description\": \"Advanced algebra and calculus\",\n    \"category\": \"high_school\",\n    \"color\": \"#FF5733\",\n    \"icon\": \"calculator\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/courses",
+              "host": ["{{base_url}}"],
+              "path": ["courses"]
+            }
+          }
+        },
+        {
+          "name": "List All Courses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses?page=1&limit=20",
+              "host": ["{{base_url}}"],
+              "path": ["courses"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" },
+                { "key": "category", "value": "high_school", "disabled": true },
+                { "key": "includeArchived", "value": "false", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Course by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses/{{course_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["courses", "{{course_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Course",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Mathematics 101 - Updated\",\n    \"description\": \"Updated description\",\n    \"color\": \"#00FF00\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/courses/{{course_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["courses", "{{course_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Archive Course",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses/{{course_id}}/archive",
+              "host": ["{{base_url}}"],
+              "path": ["courses", "{{course_id}}", "archive"]
+            }
+          }
+        },
+        {
+          "name": "Unarchive Course",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses/{{course_id}}/unarchive",
+              "host": ["{{base_url}}"],
+              "path": ["courses", "{{course_id}}", "unarchive"]
+            }
+          }
+        },
+        {
+          "name": "Search Courses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses/search?q=Mathematics",
+              "host": ["{{base_url}}"],
+              "path": ["courses", "search"],
+              "query": [
+                { "key": "q", "value": "Mathematics" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Course Statistics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses/stats",
+              "host": ["{{base_url}}"],
+              "path": ["courses", "stats"]
+            }
+          }
+        },
+        {
+          "name": "Delete Course",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses/{{course_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["courses", "{{course_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Course Materials",
+      "item": [
+        {
+          "name": "Attach Material to Course",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"materialId\": \"{{material_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/courses/{{course_id}}/materials",
+              "host": ["{{base_url}}"],
+              "path": ["courses", "{{course_id}}", "materials"]
+            }
+          }
+        },
+        {
+          "name": "Get Course Materials",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses/{{course_id}}/materials",
+              "host": ["{{base_url}}"],
+              "path": ["courses", "{{course_id}}", "materials"]
+            }
+          }
+        },
+        {
+          "name": "Detach Material from Course",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses/{{course_id}}/materials/{{material_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["courses", "{{course_id}}", "materials", "{{material_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Study Plans",
+      "item": [
+        {
+          "name": "Create Study Plan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.environment.set('plan_id', jsonData.plan.id);",
+                  "    pm.test('Study plan created successfully', function() {",
+                  "        pm.expect(jsonData.plan).to.have.property('id');",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Weekly Study Plan\",\n    \"description\": \"Prepare for midterm exams\",\n    \"startDate\": \"2025-12-15\",\n    \"endDate\": \"2025-12-22\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/study-plans",
+              "host": ["{{base_url}}"],
+              "path": ["study-plans"]
+            }
+          }
+        },
+        {
+          "name": "List All Study Plans",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/study-plans?page=1&limit=20&activeOnly=true",
+              "host": ["{{base_url}}"],
+              "path": ["study-plans"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" },
+                { "key": "activeOnly", "value": "true", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Study Plan by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/study-plans/{{plan_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["study-plans", "{{plan_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Active Plan",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/study-plans/active",
+              "host": ["{{base_url}}"],
+              "path": ["study-plans", "active"]
+            }
+          }
+        },
+        {
+          "name": "Update Study Plan",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Weekly Study Plan - Updated\",\n    \"description\": \"Updated description\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/study-plans/{{plan_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["study-plans", "{{plan_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Plan Statistics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/study-plans/stats",
+              "host": ["{{base_url}}"],
+              "path": ["study-plans", "stats"]
+            }
+          }
+        },
+        {
+          "name": "Delete Study Plan",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/study-plans/{{plan_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["study-plans", "{{plan_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Study Tasks",
+      "item": [
+        {
+          "name": "Create Study Task",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.environment.set('task_id', jsonData.task.id);",
+                  "    pm.test('Study task created successfully', function() {",
+                  "        pm.expect(jsonData.task).to.have.property('id');",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Complete Math Homework\",\n    \"subject\": \"Mathematics\",\n    \"description\": \"Solve exercises 1-10 from chapter 5\",\n    \"taskType\": \"homework\",\n    \"taskDate\": \"2025-12-15\",\n    \"startTime\": \"14:00:00\",\n    \"endTime\": \"16:00:00\",\n    \"duration\": 120,\n    \"priority\": 1,\n    \"reminderMinutes\": 30,\n    \"planId\": \"{{plan_id}}\",\n    \"courseId\": \"{{course_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/study-tasks",
+              "host": ["{{base_url}}"],
+              "path": ["study-tasks"]
+            }
+          }
+        },
+        {
+          "name": "List All Study Tasks",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/study-tasks?page=1&limit=20",
+              "host": ["{{base_url}}"],
+              "path": ["study-tasks"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" },
+                { "key": "status", "value": "pending", "disabled": true },
+                { "key": "taskType", "value": "homework", "disabled": true },
+                { "key": "planId", "value": "{{plan_id}}", "disabled": true },
+                { "key": "courseId", "value": "{{course_id}}", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Tasks by Day",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/study-tasks/day/2025-12-15",
+              "host": ["{{base_url}}"],
+              "path": ["study-tasks", "day", "2025-12-15"]
+            }
+          }
+        },
+        {
+          "name": "Get Study Task by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/study-tasks/{{task_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["study-tasks", "{{task_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Study Task",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Complete Math Homework - Updated\",\n    \"priority\": 2,\n    \"notes\": \"Don't forget to review previous chapters\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/study-tasks/{{task_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["study-tasks", "{{task_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Task Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"status\": \"completed\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/study-tasks/{{task_id}}/status",
+              "host": ["{{base_url}}"],
+              "path": ["study-tasks", "{{task_id}}", "status"]
+            }
+          }
+        },
+        {
+          "name": "Get Task Statistics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/study-tasks/stats?startDate=2025-12-01&endDate=2025-12-31",
+              "host": ["{{base_url}}"],
+              "path": ["study-tasks", "stats"],
+              "query": [
+                { "key": "startDate", "value": "2025-12-01", "disabled": true },
+                { "key": "endDate", "value": "2025-12-31", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mark Overdue Tasks as Missed",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/study-tasks/mark-overdue",
+              "host": ["{{base_url}}"],
+              "path": ["study-tasks", "mark-overdue"]
+            }
+          }
+        },
+        {
+          "name": "Delete Study Task",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/study-tasks/{{task_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["study-tasks", "{{task_id}}"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api/v1"
+    },
+    {
+      "key": "access_token",
+      "value": ""
+    },
+    {
+      "key": "course_id",
+      "value": ""
+    },
+    {
+      "key": "material_id",
+      "value": ""
+    },
+    {
+      "key": "plan_id",
+      "value": ""
+    },
+    {
+      "key": "task_id",
+      "value": ""
+    }
+  ]
+}

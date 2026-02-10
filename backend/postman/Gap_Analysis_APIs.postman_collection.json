@@ -1,0 +1,1732 @@
+{
+    "info": {
+        "_postman_id": "gap-analysis-apis-collection",
+        "name": "Gap Analysis APIs",
+        "description": "Complete API collection for all features identified in the FIS Learning Gap Analysis Report.\n\nIncludes:\n- Notifications System\n- Calendar/Schedule\n- Settings Management\n- Analytics & Reports\n- Feedback & Support\n- Rewards/Shop System",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "token",
+                "value": "{{access_token}}",
+                "type": "string"
+            }
+        ]
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:3000/api/v1"
+        },
+        {
+            "key": "access_token",
+            "value": ""
+        }
+    ],
+    "item": [
+        {
+            "name": "1. Notifications",
+            "description": "Real-time notifications for parent link requests, quiz completion, achievements, and study reminders.",
+            "item": [
+                {
+                    "name": "Get All Notifications",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/notifications?page=1&limit=20",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "notifications"
+                            ],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "20"
+                                },
+                                {
+                                    "key": "type",
+                                    "value": "",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "is_read",
+                                    "value": "",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "include_archived",
+                                    "value": "",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "sort_by",
+                                    "value": "created_at",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "sort_order",
+                                    "value": "desc",
+                                    "disabled": true
+                                }
+                            ]
+                        },
+                        "description": "Get user's notifications with pagination and filtering.\n\nQuery Parameters:\n- page: Page number (min: 1)\n- limit: Items per page (1-100)\n- type: Filter by notification type\n- is_read: Filter by read status (true/false)\n- include_archived: Include archived notifications (true/false)\n- sort_by: Sort field (created_at, updated_at, priority)\n- sort_order: Sort direction (asc, desc)"
+                    }
+                },
+                {
+                    "name": "Get Unread Count",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/notifications/unread-count",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "notifications",
+                                "unread-count"
+                            ]
+                        },
+                        "description": "Get the count of unread notifications for the current user."
+                    }
+                },
+                {
+                    "name": "Get Notification by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/notifications/:id",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "notifications",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "notification-uuid-here"
+                                }
+                            ]
+                        },
+                        "description": "Get a specific notification by its ID."
+                    }
+                },
+                {
+                    "name": "Get Notification Preferences",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/notifications/preferences",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "notifications",
+                                "preferences"
+                            ]
+                        },
+                        "description": "Get user's notification preferences."
+                    }
+                },
+                {
+                    "name": "Update Notification Preferences",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"notifications_enabled\": true,\n  \"email_enabled\": true,\n  \"push_enabled\": true,\n  \"quiet_hours_enabled\": false,\n  \"quiet_hours_start\": \"22:00\",\n  \"quiet_hours_end\": \"07:00\",\n  \"timezone\": \"Africa/Cairo\",\n  \"digest_enabled\": false,\n  \"digest_frequency\": \"daily\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/notifications/preferences",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "notifications",
+                                "preferences"
+                            ]
+                        },
+                        "description": "Update user's notification preferences."
+                    }
+                },
+                {
+                    "name": "Create Notification",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"type\": \"system_announcement\",\n  \"title\": \"New Feature Available\",\n  \"message\": \"Check out our new quiz feature!\",\n  \"priority\": \"normal\",\n  \"action_url\": \"https://app.example.com/quizzes\",\n  \"action_data\": {}\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/notifications",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "notifications"
+                            ]
+                        },
+                        "description": "Create a new notification.\n\nNotification Types:\n- parent_link_request\n- parent_link_approved\n- parent_link_rejected\n- quiz_completed\n- quiz_graded\n- achievement_unlocked\n- streak_milestone\n- study_reminder\n- daily_goal_reached\n- level_up\n- new_material\n- system_announcement\n- ai_summary_ready\n\nPriority Levels:\n- low\n- normal\n- high\n- urgent"
+                    }
+                },
+                {
+                    "name": "Mark Notification as Read",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/notifications/:id/read",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "notifications",
+                                ":id",
+                                "read"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "notification-uuid-here"
+                                }
+                            ]
+                        },
+                        "description": "Mark a specific notification as read."
+                    }
+                },
+                {
+                    "name": "Mark Multiple Notifications as Read",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"notification_ids\": [\n    \"uuid-1\",\n    \"uuid-2\",\n    \"uuid-3\"\n  ]\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/notifications/mark-read",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "notifications",
+                                "mark-read"
+                            ]
+                        },
+                        "description": "Mark multiple notifications as read at once."
+                    }
+                },
+                {
+                    "name": "Mark All Notifications as Read",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/notifications/mark-all-read",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "notifications",
+                                "mark-all-read"
+                            ]
+                        },
+                        "description": "Mark all notifications as read."
+                    }
+                },
+                {
+                    "name": "Archive Notification",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/notifications/:id/archive",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "notifications",
+                                ":id",
+                                "archive"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "notification-uuid-here"
+                                }
+                            ]
+                        },
+                        "description": "Archive a notification."
+                    }
+                },
+                {
+                    "name": "Delete Notification",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/notifications/:id",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "notifications",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "notification-uuid-here"
+                                }
+                            ]
+                        },
+                        "description": "Delete a notification permanently."
+                    }
+                }
+            ]
+        },
+        {
+            "name": "2. Calendar",
+            "description": "Calendar view for study schedule, scheduled study sessions, task deadlines, and quiz schedules.",
+            "item": [
+                {
+                    "name": "Get Calendar Events",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/calendar/events?start_date=2026-01-01T00:00:00Z&end_date=2026-01-31T23:59:59Z",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "calendar",
+                                "events"
+                            ],
+                            "query": [
+                                {
+                                    "key": "start_date",
+                                    "value": "2026-01-01T00:00:00Z"
+                                },
+                                {
+                                    "key": "end_date",
+                                    "value": "2026-01-31T23:59:59Z"
+                                },
+                                {
+                                    "key": "event_type",
+                                    "value": "",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "course_id",
+                                    "value": "",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "include_cancelled",
+                                    "value": "false",
+                                    "disabled": true
+                                }
+                            ]
+                        },
+                        "description": "Get calendar events within a date range.\n\nQuery Parameters:\n- start_date: Start of date range (ISO 8601)\n- end_date: End of date range (ISO 8601)\n- event_type: Filter by type (study_session, quiz, deadline, reminder, custom)\n- course_id: Filter by course\n- include_cancelled: Include cancelled events (true/false)"
+                    }
+                },
+                {
+                    "name": "Get Calendar Statistics",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/calendar/stats?start_date=2026-01-01T00:00:00Z&end_date=2026-01-31T23:59:59Z",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "calendar",
+                                "stats"
+                            ],
+                            "query": [
+                                {
+                                    "key": "start_date",
+                                    "value": "2026-01-01T00:00:00Z"
+                                },
+                                {
+                                    "key": "end_date",
+                                    "value": "2026-01-31T23:59:59Z"
+                                }
+                            ]
+                        },
+                        "description": "Get calendar statistics for a date range."
+                    }
+                },
+                {
+                    "name": "Get Event by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/calendar/events/:id",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "calendar",
+                                "events",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "event-uuid-here"
+                                }
+                            ]
+                        },
+                        "description": "Get a specific calendar event by its ID."
+                    }
+                },
+                {
+                    "name": "Create Calendar Event",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"title\": \"Study Session: Mathematics\",\n  \"description\": \"Review algebra concepts\",\n  \"eventType\": \"study_session\",\n  \"startTime\": \"2026-01-20T10:00:00Z\",\n  \"endTime\": \"2026-01-20T11:30:00Z\",\n  \"isAllDay\": false,\n  \"color\": \"#4CAF50\",\n  \"location\": \"Library\",\n  \"courseId\": null,\n  \"reminder\": {\n    \"enabled\": true,\n    \"minutesBefore\": [15, 60]\n  },\n  \"recurrence\": {\n    \"pattern\": \"weekly\",\n    \"interval\": 1,\n    \"daysOfWeek\": [1, 3, 5],\n    \"endType\": \"date\",\n    \"endDate\": \"2026-03-01T00:00:00Z\"\n  }\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/calendar/events",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "calendar",
+                                "events"
+                            ]
+                        },
+                        "description": "Create a new calendar event.\n\nEvent Types:\n- study_session\n- quiz\n- deadline\n- reminder\n- custom\n\nRecurrence Patterns:\n- daily\n- weekly\n- monthly\n- yearly\n\nEnd Types:\n- never\n- date\n- count"
+                    }
+                },
+                {
+                    "name": "Quick Add Event",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"title\": \"Quick Study Session\",\n  \"date\": \"2026-01-20T14:00:00Z\",\n  \"eventType\": \"study_session\",\n  \"durationMinutes\": 60\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/calendar/quick-add",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "calendar",
+                                "quick-add"
+                            ]
+                        },
+                        "description": "Quickly add a simple event with minimal details."
+                    }
+                },
+                {
+                    "name": "Update Calendar Event",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"title\": \"Updated Study Session\",\n  \"description\": \"Updated description\",\n  \"startTime\": \"2026-01-20T11:00:00Z\",\n  \"endTime\": \"2026-01-20T12:30:00Z\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/calendar/events/:id?update_scope=this",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "calendar",
+                                "events",
+                                ":id"
+                            ],
+                            "query": [
+                                {
+                                    "key": "update_scope",
+                                    "value": "this",
+                                    "description": "this, following, or all (for recurring events)"
+                                }
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "event-uuid-here"
+                                }
+                            ]
+                        },
+                        "description": "Update a calendar event.\n\nFor recurring events, use update_scope:\n- this: Update only this occurrence\n- following: Update this and all future occurrences\n- all: Update all occurrences"
+                    }
+                },
+                {
+                    "name": "Update Event Status",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"status\": \"completed\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/calendar/events/:id/status",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "calendar",
+                                "events",
+                                ":id",
+                                "status"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "event-uuid-here"
+                                }
+                            ]
+                        },
+                        "description": "Update the status of a calendar event.\n\nStatus Options:\n- scheduled\n- in_progress\n- completed\n- cancelled\n- missed"
+                    }
+                },
+                {
+                    "name": "Delete Calendar Event",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/calendar/events/:id?delete_scope=this",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "calendar",
+                                "events",
+                                ":id"
+                            ],
+                            "query": [
+                                {
+                                    "key": "delete_scope",
+                                    "value": "this",
+                                    "description": "this, following, or all (for recurring events)"
+                                }
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "event-uuid-here"
+                                }
+                            ]
+                        },
+                        "description": "Delete a calendar event.\n\nFor recurring events, use delete_scope:\n- this: Delete only this occurrence\n- following: Delete this and all future occurrences\n- all: Delete all occurrences"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "3. Settings",
+            "description": "User preferences including theme, language, notifications, study preferences, privacy settings, and app settings.",
+            "item": [
+                {
+                    "name": "Get Settings",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/settings",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "settings"
+                            ]
+                        },
+                        "description": "Get user's complete settings including display, study, quiz, AI, accessibility, and privacy settings."
+                    }
+                },
+                {
+                    "name": "Update Settings",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"theme\": \"dark\",\n  \"accent_color\": \"#6366F1\",\n  \"font_size\": \"medium\",\n  \"language\": \"ar\",\n  \"timezone\": \"Africa/Cairo\",\n  \"date_format\": \"DD/MM/YYYY\",\n  \"time_format\": \"24h\",\n  \"first_day_of_week\": 6,\n  \"default_study_duration\": 45,\n  \"break_duration\": 10,\n  \"daily_study_goal\": 120,\n  \"auto_advance_topics\": true,\n  \"default_quiz_time_limit\": 30,\n  \"show_immediate_feedback\": true,\n  \"shuffle_questions\": true,\n  \"shuffle_options\": true,\n  \"ai_explanation_level\": \"detailed\",\n  \"ai_response_language\": \"ar\",\n  \"ai_suggestions_enabled\": true,\n  \"auto_save_enabled\": true,\n  \"offline_mode_enabled\": false,\n  \"reduced_motion\": false,\n  \"high_contrast\": false\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/settings",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "settings"
+                            ]
+                        },
+                        "description": "Update user settings.\n\nCategories:\n- Display: theme, accent_color, font_size, language, timezone\n- Study: default_study_duration, break_duration, daily_study_goal\n- Quiz: default_quiz_time_limit, show_immediate_feedback, shuffle_questions\n- AI: ai_explanation_level, ai_response_language, ai_suggestions_enabled\n- Accessibility: reduced_motion, high_contrast, dyslexia_friendly_font"
+                    }
+                },
+                {
+                    "name": "Get Privacy Consent",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/settings/privacy",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "settings",
+                                "privacy"
+                            ]
+                        },
+                        "description": "Get user's privacy consent settings."
+                    }
+                },
+                {
+                    "name": "Update Privacy Consent",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"analytics_consent\": true,\n  \"marketing_consent\": false,\n  \"personalization_consent\": true,\n  \"third_party_sharing\": false,\n  \"essential_cookies\": true,\n  \"performance_cookies\": true,\n  \"functional_cookies\": true,\n  \"targeting_cookies\": false,\n  \"data_retention_days\": 365\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/settings/privacy",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "settings",
+                                "privacy"
+                            ]
+                        },
+                        "description": "Update privacy consent settings (GDPR compliance)."
+                    }
+                },
+                {
+                    "name": "Get Devices",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/settings/devices",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "settings",
+                                "devices"
+                            ]
+                        },
+                        "description": "Get list of devices associated with the user account."
+                    }
+                },
+                {
+                    "name": "Register Device",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"device_id\": \"unique-device-id\",\n  \"device_name\": \"iPhone 15 Pro\",\n  \"device_type\": \"mobile\",\n  \"platform\": \"ios\",\n  \"push_token\": \"fcm-token-here\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/settings/devices",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "settings",
+                                "devices"
+                            ]
+                        },
+                        "description": "Register a new device for push notifications."
+                    }
+                },
+                {
+                    "name": "Remove Device",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/settings/devices/:id",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "settings",
+                                "devices",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "device-uuid-here"
+                                }
+                            ]
+                        },
+                        "description": "Remove a device from the account."
+                    }
+                },
+                {
+                    "name": "Export User Data (GDPR)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/settings/export",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "settings",
+                                "export"
+                            ]
+                        },
+                        "description": "Export all user data (GDPR right to data portability).\n\nRate limited to 5 requests per hour."
+                    }
+                },
+                {
+                    "name": "Request Data Deletion (GDPR)",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/settings/delete-request",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "settings",
+                                "delete-request"
+                            ]
+                        },
+                        "description": "Request account and data deletion (GDPR right to erasure).\n\nRate limited to 5 requests per hour."
+                    }
+                }
+            ]
+        },
+        {
+            "name": "4. Analytics",
+            "description": "Learning analytics dashboard, progress reports, performance trends, and study time tracking.",
+            "item": [
+                {
+                    "name": "Get Analytics Overview",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/analytics/overview",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "analytics",
+                                "overview"
+                            ]
+                        },
+                        "description": "Get a comprehensive overview of analytics including points, streaks, courses, and recent activity."
+                    }
+                },
+                {
+                    "name": "Get Progress Analytics",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/analytics/progress?period=30d",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "analytics",
+                                "progress"
+                            ],
+                            "query": [
+                                {
+                                    "key": "period",
+                                    "value": "30d",
+                                    "description": "7d, 14d, 30d, 60d, or 90d"
+                                }
+                            ]
+                        },
+                        "description": "Get progress over time including daily study, quizzes completed, and points earned."
+                    }
+                },
+                {
+                    "name": "Get Performance Analytics",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/analytics/performance?period=30d",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "analytics",
+                                "performance"
+                            ],
+                            "query": [
+                                {
+                                    "key": "period",
+                                    "value": "30d",
+                                    "description": "7d, 14d, 30d, 60d, or 90d"
+                                }
+                            ]
+                        },
+                        "description": "Get quiz performance analytics by subject, difficulty, and time."
+                    }
+                },
+                {
+                    "name": "Get Study Time Analytics",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/analytics/study-time?period=30d",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "analytics",
+                                "study-time"
+                            ],
+                            "query": [
+                                {
+                                    "key": "period",
+                                    "value": "30d",
+                                    "description": "7d, 14d, 30d, 60d, or 90d"
+                                }
+                            ]
+                        },
+                        "description": "Get study time analytics by day, hour, and session type."
+                    }
+                },
+                {
+                    "name": "Get Achievements Analytics",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/analytics/achievements",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "analytics",
+                                "achievements"
+                            ]
+                        },
+                        "description": "Get achievement analytics including earned, available, and by category."
+                    }
+                },
+                {
+                    "name": "Get Full Analytics Report",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/analytics/report?period=30d",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "analytics",
+                                "report"
+                            ],
+                            "query": [
+                                {
+                                    "key": "period",
+                                    "value": "30d",
+                                    "description": "7d, 14d, 30d, 60d, or 90d"
+                                }
+                            ]
+                        },
+                        "description": "Get a comprehensive analytics report combining all data.\n\nRate limited to 10 requests per minute."
+                    }
+                },
+                {
+                    "name": "Get Recent Activity",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/analytics/activity?days=7&limit=50",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "analytics",
+                                "activity"
+                            ],
+                            "query": [
+                                {
+                                    "key": "days",
+                                    "value": "7",
+                                    "description": "1-90 days"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "50",
+                                    "description": "1-100 activities"
+                                }
+                            ]
+                        },
+                        "description": "Get recent activity timeline including study sessions, quizzes, and achievements."
+                    }
+                }
+            ]
+        },
+        {
+            "name": "5. Feedback & Support",
+            "description": "Submit feedback, report issues, contact support, FAQ, and help articles.",
+            "item": [
+                {
+                    "name": "FAQ",
+                    "item": [
+                        {
+                            "name": "Get FAQ List",
+                            "request": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/feedback/faq",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "feedback",
+                                        "faq"
+                                    ]
+                                },
+                                "description": "Get list of frequently asked questions (public endpoint)."
+                            }
+                        },
+                        {
+                            "name": "Search FAQ",
+                            "request": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/feedback/faq/search?q=password",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "feedback",
+                                        "faq",
+                                        "search"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "q",
+                                            "value": "password"
+                                        }
+                                    ]
+                                },
+                                "description": "Search FAQ (public endpoint)."
+                            }
+                        },
+                        {
+                            "name": "Get FAQ by Slug",
+                            "request": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/feedback/faq/:slug",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "feedback",
+                                        "faq",
+                                        ":slug"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "slug",
+                                            "value": "how-to-reset-password"
+                                        }
+                                    ]
+                                },
+                                "description": "Get a specific FAQ by its slug (public endpoint)."
+                            }
+                        },
+                        {
+                            "name": "Mark FAQ as Helpful",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"isHelpful\": true\n}"
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/feedback/faq/:faqId/helpful",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "feedback",
+                                        "faq",
+                                        ":faqId",
+                                        "helpful"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "faqId",
+                                            "value": "faq-uuid-here"
+                                        }
+                                    ]
+                                },
+                                "description": "Mark a FAQ as helpful or not helpful (public endpoint)."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Help Articles",
+                    "item": [
+                        {
+                            "name": "Get Help Articles",
+                            "request": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/feedback/help",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "feedback",
+                                        "help"
+                                    ]
+                                },
+                                "description": "Get help articles (public endpoint)."
+                            }
+                        },
+                        {
+                            "name": "Get Help Article by Slug",
+                            "request": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/feedback/help/:slug",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "feedback",
+                                        "help",
+                                        ":slug"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "slug",
+                                            "value": "getting-started"
+                                        }
+                                    ]
+                                },
+                                "description": "Get a specific help article by its slug (public endpoint)."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "App Ratings",
+                    "item": [
+                        {
+                            "name": "Get Ratings Summary",
+                            "request": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/feedback/ratings/summary",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "feedback",
+                                        "ratings",
+                                        "summary"
+                                    ]
+                                },
+                                "description": "Get app ratings summary (public endpoint)."
+                            }
+                        },
+                        {
+                            "name": "Get Recent Reviews",
+                            "request": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/feedback/ratings/reviews",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "feedback",
+                                        "ratings",
+                                        "reviews"
+                                    ]
+                                },
+                                "description": "Get recent reviews (public endpoint)."
+                            }
+                        },
+                        {
+                            "name": "Submit App Rating",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"rating\": 5,\n  \"review\": \"Great app for studying! The AI tutor is very helpful.\",\n  \"platform\": \"web\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/feedback/ratings",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "feedback",
+                                        "ratings"
+                                    ]
+                                },
+                                "description": "Submit an app rating (authenticated).\n\nPlatforms: ios, android, web"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Feedback",
+                    "item": [
+                        {
+                            "name": "Submit Feedback",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"type\": \"feature_request\",\n  \"category\": \"ai_tutor\",\n  \"subject\": \"Add voice input for AI tutor\",\n  \"description\": \"It would be great if we could speak to the AI tutor instead of typing. This would make studying faster and more natural.\",\n  \"isAnonymous\": false,\n  \"contactEmail\": \"user@example.com\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/feedback",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "feedback"
+                                    ]
+                                },
+                                "description": "Submit feedback.\n\nFeedback Types:\n- bug_report\n- feature_request\n- general_feedback\n- complaint\n- praise\n- question\n- suggestion\n\nCategories:\n- ui_ux\n- performance\n- content\n- quiz\n- ai_tutor\n- gamification\n- account\n- billing\n- mobile_app\n- other"
+                            }
+                        },
+                        {
+                            "name": "Get User's Feedback History",
+                            "request": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/feedback",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "feedback"
+                                    ]
+                                },
+                                "description": "Get the current user's feedback history."
+                            }
+                        },
+                        {
+                            "name": "Get Feedback by ID",
+                            "request": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/feedback/:feedbackId",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "feedback",
+                                        ":feedbackId"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "feedbackId",
+                                            "value": "feedback-uuid-here"
+                                        }
+                                    ]
+                                },
+                                "description": "Get a specific feedback by its ID."
+                            }
+                        },
+                        {
+                            "name": "Add Response to Feedback",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"message\": \"Thank you for the additional information. We're looking into this.\",\n  \"isInternal\": false\n}"
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/feedback/:feedbackId/responses",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "feedback",
+                                        ":feedbackId",
+                                        "responses"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "feedbackId",
+                                            "value": "feedback-uuid-here"
+                                        }
+                                    ]
+                                },
+                                "description": "Add a response to existing feedback."
+                            }
+                        },
+                        {
+                            "name": "Rate Feedback Resolution",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"rating\": 5,\n  \"comment\": \"Issue was resolved quickly. Great support!\"\n}"
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/feedback/:feedbackId/rate",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "feedback",
+                                        ":feedbackId",
+                                        "rate"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "feedbackId",
+                                            "value": "feedback-uuid-here"
+                                        }
+                                    ]
+                                },
+                                "description": "Rate how well the feedback was resolved."
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "6. Rewards & Shop",
+            "description": "Redeem points for rewards, virtual items/badges shop, and custom avatars.",
+            "item": [
+                {
+                    "name": "Public",
+                    "item": [
+                        {
+                            "name": "Get Reward Categories",
+                            "request": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/rewards/categories",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "rewards",
+                                        "categories"
+                                    ]
+                                },
+                                "description": "Get available reward categories (public endpoint)."
+                            }
+                        },
+                        {
+                            "name": "Get Featured Rewards",
+                            "request": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/rewards/featured",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "rewards",
+                                        "featured"
+                                    ]
+                                },
+                                "description": "Get featured rewards (public endpoint)."
+                            }
+                        },
+                        {
+                            "name": "Get Special Offers",
+                            "request": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/rewards/offers",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "rewards",
+                                        "offers"
+                                    ]
+                                },
+                                "description": "Get special offers (public endpoint)."
+                            }
+                        },
+                        {
+                            "name": "Get All Rewards",
+                            "request": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/rewards?page=1&limit=20",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "rewards"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "page",
+                                            "value": "1"
+                                        },
+                                        {
+                                            "key": "limit",
+                                            "value": "20"
+                                        },
+                                        {
+                                            "key": "category",
+                                            "value": "",
+                                            "disabled": true
+                                        },
+                                        {
+                                            "key": "type",
+                                            "value": "",
+                                            "disabled": true
+                                        },
+                                        {
+                                            "key": "rarity",
+                                            "value": "",
+                                            "disabled": true
+                                        },
+                                        {
+                                            "key": "sortBy",
+                                            "value": "display_order",
+                                            "disabled": true
+                                        },
+                                        {
+                                            "key": "sortOrder",
+                                            "value": "asc",
+                                            "disabled": true
+                                        }
+                                    ]
+                                },
+                                "description": "Get all rewards (shop items).\n\nReward Types:\n- avatar\n- badge\n- theme\n- power_up\n- subscription\n- discount\n- certificate\n- physical_item\n- donation\n- experience_boost\n\nRarities:\n- common\n- uncommon\n- rare\n- epic\n- legendary"
+                            }
+                        },
+                        {
+                            "name": "Get Reward by Slug",
+                            "request": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/rewards/:slug",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "rewards",
+                                        ":slug"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "slug",
+                                            "value": "golden-crown-avatar"
+                                        }
+                                    ]
+                                },
+                                "description": "Get a specific reward by its slug."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Points",
+                    "item": [
+                        {
+                            "name": "Get Points Balance",
+                            "request": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/rewards/points/balance",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "rewards",
+                                        "points",
+                                        "balance"
+                                    ]
+                                },
+                                "description": "Get user's current points balance."
+                            }
+                        },
+                        {
+                            "name": "Get Points History",
+                            "request": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/rewards/points/history?page=1&limit=20",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "rewards",
+                                        "points",
+                                        "history"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "page",
+                                            "value": "1"
+                                        },
+                                        {
+                                            "key": "limit",
+                                            "value": "20"
+                                        },
+                                        {
+                                            "key": "type",
+                                            "value": "",
+                                            "disabled": true
+                                        },
+                                        {
+                                            "key": "startDate",
+                                            "value": "",
+                                            "disabled": true
+                                        },
+                                        {
+                                            "key": "endDate",
+                                            "value": "",
+                                            "disabled": true
+                                        }
+                                    ]
+                                },
+                                "description": "Get points transaction history.\n\nTransaction Types:\n- earned_quiz\n- earned_streak\n- earned_achievement\n- earned_referral\n- earned_daily_login\n- earned_course_completion\n- earned_challenge\n- earned_bonus\n- spent_purchase\n- spent_unlock\n- spent_donation\n- refund\n- adjustment\n- expired"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Inventory",
+                    "item": [
+                        {
+                            "name": "Get User Inventory",
+                            "request": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/rewards/inventory?page=1&limit=20",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "rewards",
+                                        "inventory"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "page",
+                                            "value": "1"
+                                        },
+                                        {
+                                            "key": "limit",
+                                            "value": "20"
+                                        },
+                                        {
+                                            "key": "type",
+                                            "value": "",
+                                            "disabled": true
+                                        },
+                                        {
+                                            "key": "equipped",
+                                            "value": "",
+                                            "disabled": true
+                                        }
+                                    ]
+                                },
+                                "description": "Get user's inventory of purchased items."
+                            }
+                        },
+                        {
+                            "name": "Equip/Unequip Item",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n  \"equip\": true\n}"
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/rewards/inventory/:inventoryId/equip",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "rewards",
+                                        "inventory",
+                                        ":inventoryId",
+                                        "equip"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "inventoryId",
+                                            "value": "inventory-uuid-here"
+                                        }
+                                    ]
+                                },
+                                "description": "Equip or unequip an item from inventory."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Purchases",
+                    "item": [
+                        {
+                            "name": "Get Shop Statistics",
+                            "request": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/rewards/stats",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "rewards",
+                                        "stats"
+                                    ]
+                                },
+                                "description": "Get shop statistics for the user."
+                            }
+                        },
+                        {
+                            "name": "Purchase Reward",
+                            "request": {
+                                "method": "POST",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/rewards/:slug/purchase",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "rewards",
+                                        ":slug",
+                                        "purchase"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "slug",
+                                            "value": "golden-crown-avatar"
+                                        }
+                                    ]
+                                },
+                                "description": "Purchase a reward using points."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Daily Rewards",
+                    "item": [
+                        {
+                            "name": "Get Daily Reward Status",
+                            "request": {
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/rewards/daily",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "rewards",
+                                        "daily"
+                                    ]
+                                },
+                                "description": "Get daily reward status."
+                            }
+                        },
+                        {
+                            "name": "Claim Daily Reward",
+                            "request": {
+                                "method": "POST",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/rewards/daily/claim",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "rewards",
+                                        "daily",
+                                        "claim"
+                                    ]
+                                },
+                                "description": "Claim daily reward."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Redeem Code",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"code\": \"WELCOMEBONUS2026\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/rewards/redeem",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "rewards",
+                                "redeem"
+                            ]
+                        },
+                        "description": "Redeem a promotional code."
+                    }
+                }
+            ]
+        }
+    ]
+}

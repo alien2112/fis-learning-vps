@@ -1,0 +1,612 @@
+{
+	"info": {
+		"_postman_id": "complete-fis-api-collection",
+		"name": "FIS Learning - Complete API",
+		"description": "Complete API collection including Authentication and Materials management",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Register User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201 || pm.response.code === 200) {",
+									"    const jsonData = pm.response.json();",
+									"    if (jsonData.session && jsonData.session.access_token) {",
+									"        pm.environment.set('access_token', jsonData.session.access_token);",
+									"        pm.environment.set('user_id', jsonData.user.id);",
+									"    }",
+									"    pm.test('User registered successfully', function() {",
+									"        pm.expect(jsonData).to.have.property('user');",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"{{user_email}}\",\n    \"password\": \"{{user_password}}\",\n    \"name\": \"Test User\",\n    \"username\": \"testuser123\",\n    \"role\": \"student\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						},
+						"description": "Register a new user account"
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const jsonData = pm.response.json();",
+									"    pm.environment.set('access_token', jsonData.session.access_token);",
+									"    pm.environment.set('refresh_token', jsonData.session.refresh_token);",
+									"    pm.environment.set('user_id', jsonData.user.id);",
+									"    ",
+									"    pm.test('Login successful', function() {",
+									"        pm.expect(jsonData).to.have.property('session');",
+									"        pm.expect(jsonData.session).to.have.property('access_token');",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"{{user_email}}\",\n    \"password\": \"{{user_password}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						},
+						"description": "Login with email and password"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Current User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function() {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Response has user data', function() {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('user');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/auth/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"me"
+							]
+						},
+						"description": "Get current authenticated user"
+					},
+					"response": []
+				}
+			],
+			"description": "Authentication endpoints for user registration and login"
+		},
+		{
+			"name": "Materials",
+			"item": [
+				{
+					"name": "Upload Material",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const jsonData = pm.response.json();",
+									"    pm.environment.set('material_id', jsonData.material.id);",
+									"    pm.test('Material uploaded successfully', function() {",
+									"        pm.expect(jsonData.message).to.eql('Material uploaded successfully');",
+									"        pm.expect(jsonData.material).to.have.property('id');",
+									"        pm.expect(jsonData.material).to.have.property('file_url');",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": [],
+									"description": "Select a file to upload (PDF, image, or document)"
+								},
+								{
+									"key": "title",
+									"value": "Linear Algebra Notes",
+									"type": "text",
+									"description": "Material title (required, max 255 characters)"
+								},
+								{
+									"key": "description",
+									"value": "Complete notes for Linear Algebra course - Chapters 1-5",
+									"type": "text",
+									"description": "Material description (optional, max 5000 characters)"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/materials/upload",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"materials",
+								"upload"
+							]
+						},
+						"description": "Upload a new study material\n\n**Requirements:**\n- Max file size: 50MB\n- Allowed types: PDF, PNG, JPG, GIF, WEBP, TXT, DOC, DOCX\n- Title is required\n- Description is optional"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Materials",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function() {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Response has materials array', function() {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('materials');",
+									"    pm.expect(jsonData.materials).to.be.an('array');",
+									"    pm.expect(jsonData).to.have.property('pagination');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/materials?page=1&limit=20&sortBy=created_at&sortOrder=desc",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"materials"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number (default: 1)"
+								},
+								{
+									"key": "limit",
+									"value": "20",
+									"description": "Items per page (default: 20)"
+								},
+								{
+									"key": "sortBy",
+									"value": "created_at",
+									"description": "Field to sort by (default: created_at)"
+								},
+								{
+									"key": "sortOrder",
+									"value": "desc",
+									"description": "Sort order: asc or desc (default: desc)"
+								}
+							]
+						},
+						"description": "Get all materials for the authenticated user with pagination and sorting"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Material by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function() {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Response has material object', function() {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('material');",
+									"    pm.expect(jsonData.material).to.have.property('id');",
+									"    pm.expect(jsonData.material).to.have.property('title');",
+									"    pm.expect(jsonData.material).to.have.property('file_url');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/materials/{{material_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"materials",
+								"{{material_id}}"
+							]
+						},
+						"description": "Get a specific material by its ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Material",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function() {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Material updated successfully', function() {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData.message).to.eql('Material updated successfully');",
+									"    pm.expect(jsonData.material).to.have.property('title');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Updated Linear Algebra Notes\",\n    \"description\": \"Complete notes from all chapters - Updated version\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/materials/{{material_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"materials",
+								"{{material_id}}"
+							]
+						},
+						"description": "Update material metadata (title and description only). File cannot be changed."
+					},
+					"response": []
+				},
+				{
+					"name": "Search Materials",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function() {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Response has search results', function() {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('materials');",
+									"    pm.expect(jsonData).to.have.property('query');",
+									"    pm.expect(jsonData).to.have.property('count');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/materials/search?q=algebra",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"materials",
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "algebra",
+									"description": "Search query (searches in title and description)"
+								}
+							]
+						},
+						"description": "Search materials by title or description"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Storage Stats",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function() {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Response has storage statistics', function() {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData.stats).to.have.property('totalFiles');",
+									"    pm.expect(jsonData.stats).to.have.property('totalSize');",
+									"    pm.expect(jsonData.stats).to.have.property('totalSizeMB');",
+									"    pm.expect(jsonData.stats).to.have.property('fileTypeCounts');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/materials/stats",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"materials",
+								"stats"
+							]
+						},
+						"description": "Get storage usage statistics including total files, total size, and file type counts"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Materials by Type",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function() {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Response has filtered materials', function() {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('materials');",
+									"    pm.expect(jsonData).to.have.property('fileType');",
+									"    pm.expect(jsonData).to.have.property('count');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/materials/type/application/pdf",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"materials",
+								"type",
+								"application",
+								"pdf"
+							]
+						},
+						"description": "Get materials filtered by file type (MIME type)\n\nCommon types:\n- application/pdf\n- image/png\n- image/jpeg\n- text/plain"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Material",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function() {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Material deleted successfully', function() {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData.message).to.eql('Material deleted successfully');",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/materials/{{material_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"materials",
+								"{{material_id}}"
+							]
+						},
+						"description": "Delete a material (both database record and file from storage)"
+					},
+					"response": []
+				}
+			],
+			"description": "Materials management endpoints for uploading and managing study materials"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000/api/v1",
+			"type": "string"
+		}
+	]
+}

@@ -1,0 +1,869 @@
+{
+  "info": {
+    "name": "FIS Learning - New Endpoints & Image Requirements",
+    "description": "Postman collection for all new endpoints (Google OAuth, Banners, App Version) and endpoints from the handwritten image requirements (Forgot password, Google Login, Profile, Plans, etc.)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "12345"
+  },
+  "item": [
+    {
+      "name": "🔐 Auth - Image Requirements",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"Password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "auth", "login"]
+            },
+            "description": "From image: Login text"
+          },
+          "response": []
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/forgot-password",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "auth", "forgot-password"]
+            },
+            "description": "From image: Forgot password API"
+          },
+          "response": []
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"reset_token_from_email\",\n  \"password\": \"NewPassword123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/reset-password",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "auth", "reset-password"]
+            },
+            "description": "Reset password with token from email"
+          },
+          "response": []
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"OldPassword123\",\n  \"new_password\": \"NewPassword123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/password",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "auth", "password"]
+            },
+            "description": "From image: Change password"
+          },
+          "response": []
+        },
+        {
+          "name": "Google OAuth - Get URL",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/google",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "auth", "google"]
+            },
+            "description": "Get Google OAuth URL for web"
+          },
+          "response": []
+        },
+        {
+          "name": "Google OAuth - Callback (Flutter)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_token\": \"{{googleIdToken}}\",\n  \"access_token\": \"{{googleAccessToken}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/google/callback",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "auth", "google", "callback"]
+            },
+            "description": "NEW: From image - Continue with Google. Flutter sends Google ID token after native sign-in"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "👤 Profile - Image Requirements",
+      "item": [
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "profile"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"username\": \"johndoe\",\n  \"phone\": \"+1234567890\",\n  \"avatar_url\": \"https://example.com/avatar.png\",\n  \"education_type\": \"high\",\n  \"grade\": 3,\n  \"school\": \"High School\",\n  \"bio\": \"Student bio here\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "profile"]
+            },
+            "description": "From image: Handle data when update profile, Edit profile. NEW: Added education_type, grade, school, bio"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Student Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"school_name\": \"High School\",\n  \"grade\": \"10th\",\n  \"track\": \"Science\",\n  \"study_hours_goal\": 4\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/profile/student",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "profile", "student"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "📚 Study Plans - Image Requirements",
+      "item": [
+        {
+          "name": "Get All Plans",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/study-plans",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "study-plans"]
+            },
+            "description": "From image: No study plan design (returns empty array if none)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Active Plan",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/study-plans/active",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "study-plans", "active"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Plan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Exam Preparation\",\n  \"description\": \"Study plan for final exams\",\n  \"startDate\": \"2026-02-01\",\n  \"endDate\": \"2026-03-01\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/study-plans",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "study-plans"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Plan",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/study-plans/{{planId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "study-plans", "{{planId}}"]
+            },
+            "description": "From image: Delete plans API"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Plan (Toggle Active)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_active\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/study-plans/{{planId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "study-plans", "{{planId}}"]
+            },
+            "description": "From image: Change status active and not active plan"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "🎯 Gamification - Image Requirements",
+      "item": [
+        {
+          "name": "Get Summary (Points & Levels)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/gamification/summary",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "gamification", "summary"]
+            },
+            "description": "From image: Handle points design and levels - review"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Points Balance",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/gamification/balance",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "gamification", "balance"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Level Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/gamification/level",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "gamification", "level"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Streak",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/gamification/streak",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "gamification", "streak"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Streak (Daily Login)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/gamification/streak/update",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "gamification", "streak", "update"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "🤖 AI & Chat - Image Requirements",
+      "item": [
+        {
+          "name": "Generate Quiz",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"difficulty\": \"medium\",\n  \"questionCount\": 10,\n  \"materialId\": \"{{materialId}}\",\n  \"courseId\": \"{{courseId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/quiz/generate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "ai", "quiz", "generate"]
+            },
+            "description": "From image: AI and chat"
+          },
+          "response": []
+        },
+        {
+          "name": "Start Quiz",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/quiz/{{quizId}}/start",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "ai", "quiz", "{{quizId}}", "start"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AI Chat Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Explain photosynthesis\",\n  \"material_id\": \"{{materialId}}\",\n  \"conversation_id\": \"{{conversationId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/chat/message",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "ai", "chat", "message"]
+            },
+            "description": "From image: AI and chat"
+          },
+          "response": []
+        },
+        {
+          "name": "Summarize Material",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"material_id\": \"{{materialId}}\",\n  \"length\": \"medium\",\n  \"style\": \"bullet\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/summarize",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "ai", "summarize"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Conversations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/conversations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "ai", "conversations"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "📢 Notifications - Image Requirements",
+      "item": [
+        {
+          "name": "Get Notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications?page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "notifications"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "From image: Notifications"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Unread Count",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications/unread-count",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "notifications", "unread-count"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mark All as Read",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications/mark-all-read",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "notifications", "mark-all-read"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "🌍 Localization - Image Requirements",
+      "item": [
+        {
+          "name": "Get Settings (includes language)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/settings",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "settings"]
+            },
+            "description": "From image: Handle localization"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Language",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"language\": \"ar\",\n  \"theme\": \"dark\",\n  \"timezone\": \"Africa/Cairo\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/settings",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "settings"]
+            },
+            "description": "From image: Handle localization"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "🎴 Banners - NEW",
+      "item": [
+        {
+          "name": "Get Active Banners",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/banners",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "banners"]
+            },
+            "description": "NEW: From image - Banners"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Banner (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"New Feature!\",\n  \"description\": \"Check out our latest update\",\n  \"image_url\": \"https://example.com/banner.png\",\n  \"action_url\": \"https://example.com/feature\",\n  \"action_type\": \"screen\",\n  \"action_data\": {\n    \"screen\": \"quiz\"\n  },\n  \"target_role\": \"student\",\n  \"is_active\": true,\n  \"display_order\": 1,\n  \"starts_at\": \"2026-02-01T00:00:00Z\",\n  \"ends_at\": \"2026-03-01T00:00:00Z\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/banners",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "banners"]
+            },
+            "description": "NEW: Create banner (admin only)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Banner (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Banner\",\n  \"is_active\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/banners/{{bannerId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "banners", "{{bannerId}}"]
+            },
+            "description": "NEW: Update banner (admin only)"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Banner (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/banners/{{bannerId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "banners", "{{bannerId}}"]
+            },
+            "description": "NEW: Delete banner (admin only)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "📱 App Version - NEW",
+      "item": [
+        {
+          "name": "Get App Version",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-App-Version",
+                "value": "1.0.0"
+              },
+              {
+                "key": "X-Platform",
+                "value": "android"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/health/app-version",
+              "host": ["{{baseUrl}}"],
+              "path": ["health", "app-version"]
+            },
+            "description": "NEW: Check app version, update availability, maintenance mode"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "planId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "courseId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "materialId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "quizId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "conversationId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "bannerId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "googleIdToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "googleAccessToken",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

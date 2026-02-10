@@ -1,0 +1,829 @@
+{
+  "info": {
+    "name": "FIS Learning - Admin Dashboard API",
+    "description": "Complete Postman collection for FIS Learning Admin Dashboard. Includes RBAC, User Management, Analytics, Audit Logs, Feature Flags, Moderation, and Compliance endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "🔐 Admin Auth",
+      "item": [
+        {
+          "name": "Login as Admin",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"AdminPassword123\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "v1", "auth", "login"]}
+          }
+        },
+        {
+          "name": "Get My Admin Permissions",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/rbac/me", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "rbac", "me"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "👥 RBAC - Roles & Permissions",
+      "item": [
+        {
+          "name": "Get All Roles",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/rbac/roles", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "rbac", "roles"]}
+          }
+        },
+        {
+          "name": "Get Role by ID",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/rbac/roles/{{roleId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "rbac", "roles", "{{roleId}}"]}
+          }
+        },
+        {
+          "name": "Create Role",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"custom_admin\",\n  \"displayName\": \"Custom Admin\",\n  \"description\": \"Custom role with specific permissions\",\n  \"level\": 50,\n  \"permissionIds\": [\"{{permissionId1}}\", \"{{permissionId2}}\"]\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/rbac/roles", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "rbac", "roles"]}
+          }
+        },
+        {
+          "name": "Update Role Permissions",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"permissionIds\": [\"{{permissionId1}}\", \"{{permissionId2}}\", \"{{permissionId3}}\"]\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/rbac/roles/{{roleId}}/permissions", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "rbac", "roles", "{{roleId}}", "permissions"]}
+          }
+        },
+        {
+          "name": "Get All Permissions",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/rbac/permissions", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "rbac", "permissions"]}
+          }
+        },
+        {
+          "name": "Assign Role to User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"roleId\": \"{{roleId}}\",\n  \"expiresAt\": \"2026-12-31T23:59:59Z\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/rbac/assign", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "rbac", "assign"]}
+          }
+        },
+        {
+          "name": "Remove Role from User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"roleId\": \"{{roleId}}\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/rbac/remove", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "rbac", "remove"]}
+          }
+        },
+        {
+          "name": "Get User Roles",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/rbac/users/{{userId}}/roles", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "rbac", "users", "{{userId}}", "roles"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "👤 User Management",
+      "item": [
+        {
+          "name": "Get Users List",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/users?page=1&limit=20&role=student&search=john",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "users"],
+              "query": [
+                {"key": "page", "value": "1"},
+                {"key": "limit", "value": "20"},
+                {"key": "role", "value": "student"},
+                {"key": "search", "value": "john"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get User Details",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/users/{{userId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "users", "{{userId}}"]}
+          }
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newuser@example.com\",\n  \"password\": \"SecurePassword123\",\n  \"name\": \"New User\",\n  \"username\": \"newuser\",\n  \"role\": \"student\",\n  \"phone\": \"+1234567890\",\n  \"school\": \"High School\",\n  \"grade\": 10\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/users", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "users"]}
+          }
+        },
+        {
+          "name": "Suspend User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Violation of terms of service\",\n  \"expiresAt\": \"2026-03-01T00:00:00Z\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/users/{{userId}}/suspend", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "users", "{{userId}}", "suspend"]}
+          }
+        },
+        {
+          "name": "Reactivate User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Suspension period completed\",\n  \"userId\": \"{{userId}}\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/users/{{userId}}/reactivate", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "users", "{{userId}}", "reactivate"]}
+          }
+        },
+        {
+          "name": "Soft Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"User requested account deletion\",\n  \"confirmationEmail\": \"user@example.com\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/users/{{userId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "users", "{{userId}}"]}
+          }
+        },
+        {
+          "name": "Hard Delete User (GDPR)",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/users/{{userId}}/hard", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "users", "{{userId}}", "hard"]}
+          }
+        },
+        {
+          "name": "Restore Deleted User",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/users/{{userId}}/restore", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "users", "{{userId}}", "restore"]}
+          }
+        },
+        {
+          "name": "Bulk Action",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userIds\": [\"{{userId1}}\", \"{{userId2}}\"],\n  \"action\": \"suspend\",\n  \"options\": {\n    \"reason\": \"Bulk suspension\"\n  }\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/users/bulk", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "users", "bulk"]}
+          }
+        },
+        {
+          "name": "Get Locked Accounts",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/users/locked", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "users", "locked"]}
+          }
+        },
+        {
+          "name": "Unlock Account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Investigation complete\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/users/{{userId}}/unlock", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "users", "{{userId}}", "unlock"]}
+          }
+        },
+        {
+          "name": "Export Users (CSV)",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/users/export?role=student&createdAfter=2026-01-01",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "users", "export"],
+              "query": [
+                {"key": "role", "value": "student"},
+                {"key": "createdAfter", "value": "2026-01-01"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Bulk Import Users",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"users\": [\n    {\n      \"email\": \"user1@example.com\",\n      \"password\": \"Pass123\",\n      \"name\": \"User One\",\n      \"role\": \"student\"\n    },\n    {\n      \"email\": \"user2@example.com\",\n      \"password\": \"Pass123\",\n      \"name\": \"User Two\",\n      \"role\": \"parent\"\n    }\n  ]\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/users/import", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "users", "import"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "📊 Analytics & Dashboard",
+      "item": [
+        {
+          "name": "Get KPI Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/analytics/kpi", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "analytics", "kpi"]}
+          }
+        },
+        {
+          "name": "Get System Health",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/analytics/system-health", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "analytics", "system-health"]}
+          }
+        },
+        {
+          "name": "Get Student Engagement",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/analytics/engagement?dateFrom=2026-01-01&dateTo=2026-02-01&groupBy=day",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "analytics", "engagement"],
+              "query": [
+                {"key": "dateFrom", "value": "2026-01-01"},
+                {"key": "dateTo", "value": "2026-02-01"},
+                {"key": "groupBy", "value": "day"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get AI Analytics",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/analytics/ai?dateFrom=2026-01-01&dateTo=2026-02-01",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "analytics", "ai"]
+            }
+          }
+        },
+        {
+          "name": "Get Learning Outcomes",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/analytics/learning", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "analytics", "learning"]}
+          }
+        },
+        {
+          "name": "Get Parent Metrics",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/analytics/parents", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "analytics", "parents"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "📝 Audit Logs",
+      "item": [
+        {
+          "name": "Get Audit Logs",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/audit-logs?page=1&limit=50&severity=critical",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "audit-logs"],
+              "query": [
+                {"key": "page", "value": "1"},
+                {"key": "limit", "value": "50"},
+                {"key": "severity", "value": "critical"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Audit Log by ID",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/audit-logs/{{logId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "audit-logs", "{{logId}}"]}
+          }
+        },
+        {
+          "name": "Get Audit Stats",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/audit-logs/stats", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "audit-logs", "stats"]}
+          }
+        },
+        {
+          "name": "Export Audit Logs",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/audit-logs/export?format=csv", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "audit-logs", "export"]}
+          }
+        },
+        {
+          "name": "Get Resource History",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/audit-logs/resource/user/{{userId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "audit-logs", "resource", "user", "{{userId}}"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "🚦 Feature Flags",
+      "item": [
+        {
+          "name": "Get All Feature Flags",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/feature-flags", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "feature-flags"]}
+          }
+        },
+        {
+          "name": "Get Feature Flag",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/feature-flags/ai_chat", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "feature-flags", "ai_chat"]}
+          }
+        },
+        {
+          "name": "Check Multiple Flags",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"keys\": [\"ai_chat\", \"ai_quiz_generate\", \"gamification\"]\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/feature-flags/check", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "feature-flags", "check"]}
+          }
+        },
+        {
+          "name": "Create Feature Flag",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"new_feature\",\n  \"name\": \"New Feature\",\n  \"description\": \"Description of new feature\",\n  \"scope\": \"global\",\n  \"isEnabled\": false\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/feature-flags", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "feature-flags"]}
+          }
+        },
+        {
+          "name": "Update Feature Flag",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Name\",\n  \"description\": \"Updated description\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/feature-flags/{{flagId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "feature-flags", "{{flagId}}"]}
+          }
+        },
+        {
+          "name": "Toggle Feature Flag",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isEnabled\": true\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/feature-flags/{{flagId}}/toggle", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "feature-flags", "{{flagId}}", "toggle"]}
+          }
+        },
+        {
+          "name": "Delete Feature Flag",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/feature-flags/{{flagId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "feature-flags", "{{flagId}}"]}
+          }
+        },
+        {
+          "name": "Emergency AI Kill Switch",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Safety incident - immediate shutdown required\",\n  \"autoReenableMinutes\": 60\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/ai/kill-switch", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "ai", "kill-switch"]}
+          }
+        },
+        {
+          "name": "Resume AI Features",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/ai/resume", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "ai", "resume"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "🛡️ Moderation & Safety",
+      "item": [
+        {
+          "name": "Get Moderation Queue",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/moderation/queue?status=pending&severity=high",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "moderation", "queue"]
+            }
+          }
+        },
+        {
+          "name": "Get Queue Stats",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/moderation/queue/stats", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "moderation", "queue", "stats"]}
+          }
+        },
+        {
+          "name": "Get Queue Item",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/moderation/queue/{{itemId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "moderation", "queue", "{{itemId}}"]}
+          }
+        },
+        {
+          "name": "Assign Item",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/moderation/queue/{{itemId}}/assign", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "moderation", "queue", "{{itemId}}", "assign"]}
+          }
+        },
+        {
+          "name": "Resolve Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resolution\": \"approved\",\n  \"notes\": \"Content reviewed and approved\",\n  \"actionData\": {}\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/moderation/queue/{{itemId}}/resolve", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "moderation", "queue", "{{itemId}}", "resolve"]}
+          }
+        },
+        {
+          "name": "Escalate Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"level\": 3,\n  \"reason\": \"Potential safeguarding concern\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/moderation/queue/{{itemId}}/escalate", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "moderation", "queue", "{{itemId}}", "escalate"]}
+          }
+        },
+        {
+          "name": "Get Detection Rules",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/moderation/rules", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "moderation", "rules"]}
+          }
+        },
+        {
+          "name": "Create Detection Rule",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Inappropriate Language\",\n  \"description\": \"Detects inappropriate language in chat\",\n  \"ruleType\": \"keyword\",\n  \"target\": \"chat_prompt\",\n  \"conditions\": {\n    \"keywords\": [\"badword1\", \"badword2\"]\n  },\n  \"severity\": \"medium\",\n  \"autoAction\": \"flag\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/moderation/rules", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "moderation", "rules"]}
+          }
+        },
+        {
+          "name": "Toggle Rule",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": false\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/moderation/rules/{{ruleId}}/toggle", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "moderation", "rules", "{{ruleId}}", "toggle"]}
+          }
+        },
+        {
+          "name": "Run Manual Detection",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contentType\": \"chat_message\",\n  \"contentId\": \"{{contentId}}\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/moderation/detect", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "moderation", "detect"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "📜 Compliance & GDPR",
+      "item": [
+        {
+          "name": "Get Data Requests (DSARs)",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/compliance/data-requests?overdue=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "admin", "compliance", "data-requests"]
+            }
+          }
+        },
+        {
+          "name": "Create DSAR",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestType\": \"access\",\n  \"userId\": \"{{userId}}\",\n  \"notes\": \"User requested data export\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/compliance/data-requests", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "compliance", "data-requests"]}
+          }
+        },
+        {
+          "name": "Process Data Request",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/compliance/data-requests/{{requestId}}/process", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "compliance", "data-requests", "{{requestId}}", "process"]}
+          }
+        },
+        {
+          "name": "Execute Erasure",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"anonymize\": false\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/compliance/data-requests/{{requestId}}/erasure", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "compliance", "data-requests", "{{requestId}}", "erasure"]}
+          }
+        },
+        {
+          "name": "Get Retention Policies",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/compliance/retention", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "compliance", "retention"]}
+          }
+        },
+        {
+          "name": "Update Retention Policy",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"retentionDays\": 180\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/compliance/retention/{{policyId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "compliance", "retention", "{{policyId}}"]}
+          }
+        },
+        {
+          "name": "Preview Data Purge (Dry Run)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dryRun\": true\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/compliance/purge", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "compliance", "purge"]}
+          }
+        },
+        {
+          "name": "Execute Data Purge",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dryRun\": false\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/compliance/purge", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "compliance", "purge"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "⚡ Rate Limits",
+      "item": [
+        {
+          "name": "Get Rate Limit Configs",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/rate-limits", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "rate-limits"]}
+          }
+        },
+        {
+          "name": "Create Rate Limit Config",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Student Hourly Limit\",\n  \"scope\": \"role\",\n  \"scopeTarget\": \"student\",\n  \"limitType\": \"requests_per_hour\",\n  \"maxValue\": 100,\n  \"windowMs\": 3600000\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/rate-limits", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "rate-limits"]}
+          }
+        },
+        {
+          "name": "Update Rate Limit Config",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maxValue\": 150\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/v1/admin/rate-limits/{{configId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "admin", "rate-limits", "{{configId}}"]}
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:3000", "type": "string"},
+    {"key": "adminToken", "value": "", "type": "string"},
+    {"key": "userId", "value": "", "type": "string"},
+    {"key": "roleId", "value": "", "type": "string"},
+    {"key": "flagId", "value": "", "type": "string"},
+    {"key": "itemId", "value": "", "type": "string"},
+    {"key": "ruleId", "value": "", "type": "string"},
+    {"key": "requestId", "value": "", "type": "string"},
+    {"key": "configId", "value": "", "type": "string"},
+    {"key": "logId", "value": "", "type": "string"},
+    {"key": "policyId", "value": "", "type": "string"},
+    {"key": "permissionId1", "value": "", "type": "string"},
+    {"key": "permissionId2", "value": "", "type": "string"}
+  ]
+}

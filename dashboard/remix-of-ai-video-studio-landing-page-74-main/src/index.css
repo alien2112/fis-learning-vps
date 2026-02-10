@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 15px;
+  
+  /* Daftra-inspired Blue Palette */
+  --background: #eef2f7;
+  --foreground: #1e2a3a;
+  --card: #ffffff;
+  --card-foreground: #1e2a3a;
+  --popover: #ffffff;
+  --popover-foreground: #1e2a3a;
+  
+  /* Primary Blue */
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  
+  /* Dark Navy */
+  --secondary: #1e3a5f;
+  --secondary-foreground: #ffffff;
+  
+  /* Light Gray Muted */
+  --muted: #e8edf3;
+  --muted-foreground: #64748b;
+  
+  /* Blue Accent */
+  --accent: #3b82f6;
+  --accent-foreground: #ffffff;
+  
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  
+  --border: #d1d9e6;
+  --input: #e8edf3;
+  --input-background: #ffffff;
+  --ring: #2563eb;
+  
+  /* Extended */
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --blue-800: #1e3a5f;
+  --blue-900: #1e2a3a;
+  
+  /* Status Colors */
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --danger: #dc2626;
+  --info: #0ea5e9;
+  
+  /* Tile Colors */
+  --tile-blue: #2563eb;
+  --tile-cyan: #0891b2;
+  --tile-indigo: #4f46e5;
+  --tile-violet: #7c3aed;
+  --tile-emerald: #059669;
+  --tile-amber: #d97706;
+  --tile-rose: #e11d48;
+  --tile-slate: #475569;
+  --tile-teal: #0d9488;
+  --tile-orange: #ea580c;
+  --tile-sky: #0284c7;
+  
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-ring: var(--ring);
+  
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  
+  --color-tile-blue: var(--tile-blue);
+  --color-tile-cyan: var(--tile-cyan);
+  --color-tile-indigo: var(--tile-indigo);
+  --color-tile-violet: var(--tile-violet);
+  --color-tile-emerald: var(--tile-emerald);
+  --color-tile-amber: var(--tile-amber);
+  --color-tile-rose: var(--tile-rose);
+  --color-tile-slate: var(--tile-slate);
+  --color-tile-teal: var(--tile-teal);
+  --color-tile-orange: var(--tile-orange);
+  --color-tile-sky: var(--tile-sky);
+  
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    direction: rtl;
+  }
+  
+  .font-display {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-weight: 700;
+  }
+  
+  .font-body {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+  }
+  
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--muted-foreground);
+  }
+}
+
+@layer utilities {
+  .card-shadow {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+  
+  .card-shadow-hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+  }
+  
+  .tile-shadow {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+  
+  .tile-shadow-hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+}
+
+html {
+  font-size: var(--font-size);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

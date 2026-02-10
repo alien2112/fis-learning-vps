@@ -1,0 +1,22 @@
+{
+  "name": "fis-learning-backend-root",
+  "version": "1.0.0",
+  "description": "FIS Learning Platform - Root package",
+  "scripts": {
+    "start": "cd backend && npm start",
+    "dev": "cd backend && npm run dev",
+    "install:backend": "cd backend && npm install",
+    "test": "cd backend && npm test",
+    "lint": "cd backend && npm run lint"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.89.0",
+    "axios": "^1.13.2",
+    "canvas": "^3.2.1",
+    "dotenv": "^17.2.3",
+    "form-data": "^4.0.5",
+    "jsonwebtoken": "^9.0.3",
+    "node-fetch": "^2.7.0",
+    "pdfjs-dist": "^5.4.624"
+  }
+}

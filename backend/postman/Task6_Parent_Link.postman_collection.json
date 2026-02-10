@@ -1,0 +1,1025 @@
+{
+  "info": {
+    "name": "Task 6 - Parent-Student Link API",
+    "description": "Complete API collection for parent-student linking with OTP support, approval flows, and audit logging",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "FIS_Learning"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "Register Parent",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.environment.set('parent_token', response.session.access_token);",
+                  "    pm.environment.set('parent_user_id', response.user.id);",
+                  "    console.log('Parent token saved:', response.session.access_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"parent@example.com\",\n  \"password\": \"TestPass123!\",\n  \"name\": \"Test Parent\",\n  \"username\": \"testparent\",\n  \"role\": \"parent\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register Student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.environment.set('student_token', response.session.access_token);",
+                  "    pm.environment.set('student_user_id', response.user.id);",
+                  "    pm.environment.set('student_email', response.user.email);",
+                  "    console.log('Student token saved:', response.session.access_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student@example.com\",\n  \"password\": \"TestPass123!\",\n  \"name\": \"Test Student\",\n  \"username\": \"teststudent\",\n  \"role\": \"student\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Parent Link Requests",
+      "item": [
+        {
+          "name": "Create Link Request (No OTP)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.environment.set('request_id', response.request.request_id);",
+                  "    console.log('Request ID saved:', response.request.request_id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{parent_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"student_email\": \"{{student_email}}\",\n  \"message\": \"Hi! I'd like to link your account to track your progress.\",\n  \"generate_otp\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/parents/request-link",
+              "host": ["{{base_url}}"],
+              "path": ["parents", "request-link"]
+            },
+            "description": "Parent creates a link request that student must approve in-app"
+          },
+          "response": [
+            {
+              "name": "Success - No OTP",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"student_email\": \"student@example.com\",\n  \"message\": \"Please link account\",\n  \"generate_otp\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/parents/request-link",
+                  "host": ["{{base_url}}"],
+                  "path": ["parents", "request-link"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Link request created. Student must approve in their app.\",\n  \"request\": {\n    \"request_id\": \"123e4567-e89b-12d3-a456-426614174000\",\n    \"student_email\": \"student@example.com\",\n    \"student_name\": \"Test Student\",\n    \"status\": \"pending\",\n    \"created_at\": \"2025-01-15T10:00:00Z\",\n    \"expires_at\": \"2025-01-16T10:00:00Z\",\n    \"has_otp\": false\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Link Request (With OTP)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.environment.set('otp_request_id', response.request.request_id);",
+                  "    pm.environment.set('otp_code', response.otp);",
+                  "    console.log('OTP Request ID:', response.request.request_id);",
+                  "    console.log('OTP Code:', response.otp);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{parent_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"student_email\": \"{{student_email}}\",\n  \"message\": \"Link request with OTP fallback\",\n  \"generate_otp\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/parents/request-link",
+              "host": ["{{base_url}}"],
+              "path": ["parents", "request-link"]
+            },
+            "description": "Parent creates a link request with OTP. Student can approve in-app OR parent can verify with OTP."
+          },
+          "response": [
+            {
+              "name": "Success - With OTP",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"student_email\": \"student@example.com\",\n  \"generate_otp\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/parents/request-link",
+                  "host": ["{{base_url}}"],
+                  "path": ["parents", "request-link"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Link request created successfully\",\n  \"request\": {\n    \"request_id\": \"123e4567-e89b-12d3-a456-426614174001\",\n    \"student_email\": \"student@example.com\",\n    \"student_name\": \"Test Student\",\n    \"status\": \"pending\",\n    \"created_at\": \"2025-01-15T10:00:00Z\",\n    \"expires_at\": \"2025-01-16T10:00:00Z\",\n    \"has_otp\": true\n  },\n  \"otp\": \"123456\",\n  \"otp_expires_in_minutes\": 10,\n  \"note\": \"IMPORTANT: This OTP is only shown once. Please save it and share it with the student.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Student Approval Flow",
+      "item": [
+        {
+          "name": "Get Pending Requests (Student)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/parents/link-requests",
+              "host": ["{{base_url}}"],
+              "path": ["parents", "link-requests"]
+            },
+            "description": "Student views all pending link requests from parents"
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/parents/link-requests",
+                  "host": ["{{base_url}}"],
+                  "path": ["parents", "link-requests"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Pending requests retrieved successfully\",\n  \"requests\": [\n    {\n      \"request_id\": \"123e4567-e89b-12d3-a456-426614174000\",\n      \"parent_email\": \"parent@example.com\",\n      \"parent_name\": \"Test Parent\",\n      \"parent_user_id\": \"parent-uuid\",\n      \"message\": \"Please link my account\",\n      \"created_at\": \"2025-01-15T10:00:00Z\",\n      \"expires_at\": \"2025-01-16T10:00:00Z\",\n      \"status\": \"pending\"\n    }\n  ],\n  \"count\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Approve Request (In-App)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.environment.set('link_id', response.link.link_id);",
+                  "    console.log('Link ID saved:', response.link.link_id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"request_id\": \"{{request_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/parents/confirm-inapp",
+              "host": ["{{base_url}}"],
+              "path": ["parents", "confirm-inapp"]
+            },
+            "description": "Student approves a link request from within the app"
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"request_id\": \"123e4567-e89b-12d3-a456-426614174000\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/parents/confirm-inapp",
+                  "host": ["{{base_url}}"],
+                  "path": ["parents", "confirm-inapp"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Link approved successfully\",\n  \"link\": {\n    \"link_id\": \"link-uuid\",\n    \"parent_user_id\": \"parent-uuid\",\n    \"student_user_id\": \"student-uuid\",\n    \"is_active\": true,\n    \"created_at\": \"2025-01-15T10:05:00Z\",\n    \"linked_via\": \"in_app\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Reject Request",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"request_id\": \"{{request_id}}\",\n  \"reason\": \"I don't know this person\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/parents/reject-request",
+              "host": ["{{base_url}}"],
+              "path": ["parents", "reject-request"]
+            },
+            "description": "Student rejects a link request"
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"request_id\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"reason\": \"Unknown parent\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/parents/reject-request",
+                  "host": ["{{base_url}}"],
+                  "path": ["parents", "reject-request"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Link request rejected successfully\",\n  \"request\": {\n    \"request_id\": \"123e4567-e89b-12d3-a456-426614174000\",\n    \"status\": \"rejected\",\n    \"rejected_at\": \"2025-01-15T10:10:00Z\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. OTP Approval Flow",
+      "item": [
+        {
+          "name": "Verify OTP (Parent)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{parent_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"request_id\": \"{{otp_request_id}}\",\n  \"otp\": \"{{otp_code}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/parents/confirm-otp",
+              "host": ["{{base_url}}"],
+              "path": ["parents", "confirm-otp"]
+            },
+            "description": "Parent verifies OTP to complete link (fallback if student doesn't approve in-app)"
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"request_id\": \"123e4567-e89b-12d3-a456-426614174001\",\n  \"otp\": \"123456\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/parents/confirm-otp",
+                  "host": ["{{base_url}}"],
+                  "path": ["parents", "confirm-otp"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"message\": \"OTP verified and link created successfully\",\n  \"link\": {\n    \"link_id\": \"link-uuid-2\",\n    \"parent_user_id\": \"parent-uuid\",\n    \"student_user_id\": \"student-uuid\",\n    \"is_active\": true,\n    \"created_at\": \"2025-01-15T10:08:00Z\",\n    \"linked_via\": \"otp\"\n  }\n}"
+            },
+            {
+              "name": "Error - Invalid OTP",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"request_id\": \"123e4567-e89b-12d3-a456-426614174001\",\n  \"otp\": \"000000\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/parents/confirm-otp",
+                  "host": ["{{base_url}}"],
+                  "path": ["parents", "confirm-otp"]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Invalid OTP. 2 attempts remaining\",\n  \"code\": \"OTP_VERIFICATION_FAILED\"\n}"
+            },
+            {
+              "name": "Error - Expired OTP",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"request_id\": \"123e4567-e89b-12d3-a456-426614174001\",\n  \"otp\": \"123456\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/parents/confirm-otp",
+                  "host": ["{{base_url}}"],
+                  "path": ["parents", "confirm-otp"]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"error\": \"OTP has expired\",\n  \"code\": \"OTP_VERIFICATION_FAILED\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Parent View & Management",
+      "item": [
+        {
+          "name": "Get Linked Children",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{parent_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/parents/children",
+              "host": ["{{base_url}}"],
+              "path": ["parents", "children"]
+            },
+            "description": "Parent views all linked children"
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/parents/children",
+                  "host": ["{{base_url}}"],
+                  "path": ["parents", "children"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Linked children retrieved successfully\",\n  \"children\": [\n    {\n      \"link_id\": \"link-uuid\",\n      \"student_id\": \"student-uuid\",\n      \"student_email\": \"student@example.com\",\n      \"student_name\": \"Test Student\",\n      \"student_avatar\": null,\n      \"is_active_child\": true,\n      \"permissions\": {\n        \"can_view_progress\": true,\n        \"can_view_quizzes\": true,\n        \"can_view_study_plans\": true,\n        \"can_view_gamification\": true\n      },\n      \"linked_at\": \"2025-01-15T10:05:00Z\",\n      \"linked_via\": \"in_app\"\n    }\n  ],\n  \"count\": 1,\n  \"active_child\": {\n    \"link_id\": \"link-uuid\",\n    \"student_id\": \"student-uuid\",\n    \"student_name\": \"Test Student\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Set Active Child",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{parent_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"student_user_id\": \"{{student_user_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/parents/active-child",
+              "host": ["{{base_url}}"],
+              "path": ["parents", "active-child"]
+            },
+            "description": "Parent switches the active child (to view their data)"
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"student_user_id\": \"student-uuid\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/parents/active-child",
+                  "host": ["{{base_url}}"],
+                  "path": ["parents", "active-child"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Active child set successfully\",\n  \"link\": {\n    \"link_id\": \"link-uuid\",\n    \"student_user_id\": \"student-uuid\",\n    \"is_active_child\": true\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get My Links",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{parent_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/parents/my-links",
+              "host": ["{{base_url}}"],
+              "path": ["parents", "my-links"]
+            },
+            "description": "Get all links for current user (works for both parent and student)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "6. Link Management",
+      "item": [
+        {
+          "name": "Revoke Link (Parent)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{parent_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/parents/links/{{link_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["parents", "links", "{{link_id}}"]
+            },
+            "description": "Parent or student can revoke an existing link"
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/parents/links/link-uuid",
+                  "host": ["{{base_url}}"],
+                  "path": ["parents", "links", "link-uuid"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Link revoked successfully\",\n  \"link\": {\n    \"link_id\": \"link-uuid\",\n    \"revoked_at\": \"2025-01-15T11:00:00Z\",\n    \"revoked_by\": \"parent-uuid\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Revoke Link (Student)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/parents/links/{{link_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["parents", "links", "{{link_id}}"]
+            },
+            "description": "Student revokes a link to a parent"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "7. Student Preferences",
+      "item": [
+        {
+          "name": "Get Preferences",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/parents/preferences",
+              "host": ["{{base_url}}"],
+              "path": ["parents", "preferences"]
+            },
+            "description": "Student gets their link preferences"
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/parents/preferences",
+                  "host": ["{{base_url}}"],
+                  "path": ["parents", "preferences"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Preferences retrieved successfully\",\n  \"preferences\": {\n    \"user_id\": \"student-uuid\",\n    \"allow_parent_requests\": true,\n    \"require_approval\": true,\n    \"auto_reject_unknown\": false,\n    \"notify_on_request\": true,\n    \"notify_on_link_created\": true,\n    \"notify_on_link_revoked\": true\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Preferences",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"allow_parent_requests\": false,\n  \"notify_on_request\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/parents/preferences",
+              "host": ["{{base_url}}"],
+              "path": ["parents", "preferences"]
+            },
+            "description": "Student updates their link preferences"
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"allow_parent_requests\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/parents/preferences",
+                  "host": ["{{base_url}}"],
+                  "path": ["parents", "preferences"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Preferences updated successfully\",\n  \"preferences\": {\n    \"user_id\": \"student-uuid\",\n    \"allow_parent_requests\": false,\n    \"require_approval\": true,\n    \"auto_reject_unknown\": false,\n    \"notify_on_request\": false,\n    \"notify_on_link_created\": true,\n    \"notify_on_link_revoked\": true\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "8. Audit Logs",
+      "item": [
+        {
+          "name": "Get Audit Logs",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{parent_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/parents/audit-logs?limit=50&offset=0",
+              "host": ["{{base_url}}"],
+              "path": ["parents", "audit-logs"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                }
+              ]
+            },
+            "description": "Get audit logs for parent-link actions"
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/parents/audit-logs?limit=10",
+                  "host": ["{{base_url}}"],
+                  "path": ["parents", "audit-logs"],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Audit logs retrieved successfully\",\n  \"logs\": [\n    {\n      \"audit_id\": \"audit-uuid-1\",\n      \"actor_user_id\": \"parent-uuid\",\n      \"actor_role\": \"parent\",\n      \"action\": \"request_created\",\n      \"target_type\": \"request\",\n      \"target_id\": \"request-uuid\",\n      \"parent_user_id\": \"parent-uuid\",\n      \"student_user_id\": \"student-uuid\",\n      \"metadata\": {\n        \"student_email\": \"student@example.com\",\n        \"has_otp\": true\n      },\n      \"success\": true,\n      \"created_at\": \"2025-01-15T10:00:00Z\"\n    }\n  ],\n  \"pagination\": {\n    \"total\": 15,\n    \"limit\": 10,\n    \"offset\": 0,\n    \"has_more\": true\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Filtered Audit Logs",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{parent_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/parents/audit-logs?actions=otp_verified,otp_failed&limit=20",
+              "host": ["{{base_url}}"],
+              "path": ["parents", "audit-logs"],
+              "query": [
+                {
+                  "key": "actions",
+                  "value": "otp_verified,otp_failed"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Get filtered audit logs by action type"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "parent_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "student_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "parent_user_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "student_user_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "student_email",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "request_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "otp_request_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "otp_code",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "link_id",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

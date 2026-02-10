@@ -1,0 +1,98 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build
+dist/
+build/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+coverage/
+.nyc_output/
+
+# Misc
+*.pem
+*.key
+.cache/
+
+# Firebase credentials
+firebase-service-account.json
+
+# Markdown files
+*.md
+
+# Test files
+test/
+*.test.js
+*.spec.js
+
+# Quiz AI task files
+*quiz*
+
+# Problematic files
+nul
+more_ai/
+*Quiz*
+*QUIZ*
+
+# Excluded directories
+github upload 1/
+task three/
+task2-backend/
+docs/
+repo-structure/
+.claude/
+
+# HTML test files
+test-compare.html
+*.html
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

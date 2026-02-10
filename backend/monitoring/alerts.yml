@@ -1,0 +1,232 @@
+# Alert Rules for FIS Learning Backend
+# Production Readiness - Week 2
+
+groups:
+  # =============================================================================
+  # Service Level Objectives (SLOs)
+  # =============================================================================
+  - name: slo-alerts
+    rules:
+      # Availability SLO: 99.9% uptime
+      - alert: HighErrorRate
+        expr: |
+          (
+            sum(rate(fis_http_requests_total{status_code=~"5.."}[5m]))
+            / sum(rate(fis_http_requests_total[5m]))
+          ) > 0.001
+        for: 5m
+        labels:
+          severity: critical
+          slo: availability
+        annotations:
+          summary: "High 5xx error rate exceeds SLO (>0.1%)"
+          description: "Error rate is {{ $value | humanizePercentage }} over the last 5 minutes"
+          runbook: "https://wiki.example.com/runbooks/high-error-rate"
+
+      # Latency SLO: P95 < 500ms, P99 < 2s
+      - alert: HighP95Latency
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(fis_http_request_duration_seconds_bucket[5m])) by (le)
+          ) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+          slo: latency
+        annotations:
+          summary: "P95 latency exceeds 500ms"
+          description: "P95 latency is {{ $value | humanizeDuration }}"
+
+      - alert: HighP99Latency
+        expr: |
+          histogram_quantile(0.99,
+            sum(rate(fis_http_request_duration_seconds_bucket[5m])) by (le)
+          ) > 2
+        for: 5m
+        labels:
+          severity: critical
+          slo: latency
+        annotations:
+          summary: "P99 latency exceeds 2 seconds"
+          description: "P99 latency is {{ $value | humanizeDuration }}"
+
+  # =============================================================================
+  # Infrastructure Alerts
+  # =============================================================================
+  - name: infrastructure-alerts
+    rules:
+      # Redis availability
+      - alert: RedisDown
+        expr: up{job="redis"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Redis is down"
+          description: "Redis has been unreachable for more than 1 minute"
+          impact: "Cache and rate limiting will use fallback mode"
+
+      # High memory usage
+      - alert: HighMemoryUsage
+        expr: |
+          (node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes)
+          / node_memory_MemTotal_bytes > 0.9
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory usage (>90%)"
+          description: "Memory usage is {{ $value | humanizePercentage }}"
+
+      # High CPU usage
+      - alert: HighCPUUsage
+        expr: |
+          100 - (avg by(instance) (irate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 80
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage (>80%)"
+          description: "CPU usage is {{ $value }}%"
+
+      # Disk space
+      - alert: LowDiskSpace
+        expr: |
+          (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) < 0.1
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Low disk space (<10% remaining)"
+          description: "Only {{ $value | humanizePercentage }} disk space remaining"
+
+  # =============================================================================
+  # Application Alerts
+  # =============================================================================
+  - name: application-alerts
+    rules:
+      # Circuit breaker open
+      - alert: CircuitBreakerOpen
+        expr: fis_circuit_breaker_state == 1
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Circuit breaker {{ $labels.name }} is OPEN"
+          description: "AI service {{ $labels.name }} has failed multiple times and circuit breaker is open"
+          impact: "AI features temporarily unavailable"
+
+      # High rate limit hits
+      - alert: HighRateLimitHits
+        expr: |
+          sum(rate(fis_rate_limit_hits_total[5m])) > 100
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High rate limit hits"
+          description: "{{ $value }} rate limit hits per second in the last 5 minutes"
+          impact: "Users may be experiencing throttling"
+
+      # Queue depth growing
+      - alert: QueueBacklog
+        expr: fis_queue_jobs_waiting > 100
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Job queue backlog growing"
+          description: "{{ $value }} jobs waiting in queue"
+          impact: "AI operations may be delayed"
+
+      # WebSocket connections dropping
+      - alert: WebSocketConnectionsDrop
+        expr: |
+          (fis_realtime_connections offset 5m) - fis_realtime_connections > 1000
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Significant drop in WebSocket connections"
+          description: "Lost {{ $value }} WebSocket connections in 5 minutes"
+
+      # Event loop lag (Node.js overload)
+      - alert: EventLoopLag
+        expr: fis_event_loop_lag_seconds > 0.1
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High event loop lag (>100ms)"
+          description: "Event loop lag is {{ $value | humanizeDuration }}, indicating server overload"
+          impact: "Server may start rejecting requests (503)"
+
+  # =============================================================================
+  # AI Cost Alerts
+  # =============================================================================
+  - name: ai-cost-alerts
+    rules:
+      # Hourly cost spike
+      - alert: HighAICostHourly
+        expr: |
+          sum(increase(fis_ai_request_cost_total[1h])) > 50
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High AI costs in the last hour"
+          description: "AI costs: ${{ $value | printf \"%.2f\" }} in the last hour"
+
+      # Daily cost exceeded
+      - alert: DailyAICostExceeded
+        expr: |
+          sum(increase(fis_ai_request_cost_total[24h])) > 500
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Daily AI cost budget exceeded"
+          description: "AI costs: ${{ $value | printf \"%.2f\" }} in the last 24 hours"
+
+      # AI request failure rate
+      - alert: AIRequestFailureRate
+        expr: |
+          sum(rate(fis_ai_requests_total{status="error"}[5m]))
+          / sum(rate(fis_ai_requests_total[5m])) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High AI request failure rate (>10%)"
+          description: "{{ $value | humanizePercentage }} of AI requests are failing"
+
+  # =============================================================================
+  # Database Alerts
+  # =============================================================================
+  - name: database-alerts
+    rules:
+      # Slow queries
+      - alert: SlowDatabaseQueries
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(fis_db_query_duration_seconds_bucket[5m])) by (le, operation)
+          ) > 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Slow database queries detected"
+          description: "P95 query time for {{ $labels.operation }} is {{ $value | humanizeDuration }}"
+
+      # High cache miss rate
+      - alert: HighCacheMissRate
+        expr: |
+          sum(rate(fis_cache_misses_total[5m]))
+          / (sum(rate(fis_cache_hits_total[5m])) + sum(rate(fis_cache_misses_total[5m]))) > 0.5
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High cache miss rate (>50%)"
+          description: "Cache miss rate is {{ $value | humanizePercentage }}"
+          impact: "Increased database load"

@@ -1,0 +1,923 @@
+{
+  "info": {
+    "_postman_id": "student-pages-api-v1",
+    "name": "Student Pages API - Points, Streak, Badges",
+    "description": "API collection for Student Pages: Points, Streak, and Badges endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{auth_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "auth_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "locale",
+      "value": "en",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Points Page",
+      "item": [
+        {
+          "name": "Get Points Page (English)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/points?limit=50&page=1&lang=en",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "student",
+                "points"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50",
+                  "description": "Maximum number of transactions (1-100)"
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number for pagination"
+                },
+                {
+                  "key": "lang",
+                  "value": "en",
+                  "description": "Locale: en or ar"
+                }
+              ]
+            },
+            "description": "Get comprehensive points page data including balance, level progress, statistics, and transaction history.\n\n**Response includes:**\n- Balance (total points, level, streaks)\n- Level progress (current level, progress percentage, points needed)\n- Statistics (total transactions, earned/spent, by type)\n- Transaction history (paginated)"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{auth_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/student/points?limit=50&page=1&lang=en",
+                  "host": ["{{base_url}}"],
+                  "path": ["student", "points"],
+                  "query": [
+                    { "key": "limit", "value": "50" },
+                    { "key": "page", "value": "1" },
+                    { "key": "lang", "value": "en" }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"locale\": \"en\",\n    \"balance\": {\n      \"total_points\": 1240,\n      \"level\": 5,\n      \"current_streak\": 12,\n      \"longest_streak\": 30\n    },\n    \"level_progress\": {\n      \"current_level\": 5,\n      \"current_level_points\": 240,\n      \"next_level_points\": 2500,\n      \"points_needed\": 1260,\n      \"progress_percentage\": 19\n    },\n    \"statistics\": {\n      \"total_transactions\": 150,\n      \"total_earned\": 2000,\n      \"total_spent\": 760,\n      \"transactions_by_type\": {\n        \"quiz_completed\": {\n          \"count\": 45,\n          \"total_points\": 900\n        }\n      }\n    },\n    \"history\": {\n      \"transactions\": [\n        {\n          \"id\": \"uuid\",\n          \"type\": \"quiz_completed\",\n          \"points\": 20,\n          \"balance_after\": 1240,\n          \"description\": \"Completed Physics Quiz\",\n          \"timestamp\": \"2024-01-15T10:30:00Z\",\n          \"relativeTime\": \"2 hours ago\"\n        }\n      ],\n      \"pagination\": {\n        \"page\": 1,\n        \"limit\": 50,\n        \"total\": 150,\n        \"total_pages\": 3\n      }\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Points Page (Arabic)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/points?limit=50&page=1&lang=ar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "student",
+                "points"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "lang",
+                  "value": "ar"
+                }
+              ]
+            },
+            "description": "Get points page data in Arabic"
+          },
+          "response": [
+            {
+              "name": "Success Response (Arabic)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{auth_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/student/points?limit=50&page=1&lang=ar",
+                  "host": ["{{base_url}}"],
+                  "path": ["student", "points"],
+                  "query": [
+                    { "key": "limit", "value": "50" },
+                    { "key": "page", "value": "1" },
+                    { "key": "lang", "value": "ar" }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"locale\": \"ar\",\n    \"balance\": {\n      \"total_points\": 1240,\n      \"level\": 5,\n      \"current_streak\": 12,\n      \"longest_streak\": 30\n    },\n    \"level_progress\": {\n      \"current_level\": 5,\n      \"current_level_points\": 240,\n      \"next_level_points\": 2500,\n      \"points_needed\": 1260,\n      \"progress_percentage\": 19\n    },\n    \"statistics\": {\n      \"total_transactions\": 150,\n      \"total_earned\": 2000,\n      \"total_spent\": 760,\n      \"transactions_by_type\": {\n        \"quiz_completed\": {\n          \"count\": 45,\n          \"total_points\": 900\n        }\n      }\n    },\n    \"history\": {\n      \"transactions\": [\n        {\n          \"id\": \"uuid\",\n          \"type\": \"quiz_completed\",\n          \"points\": 20,\n          \"balance_after\": 1240,\n          \"description\": \"إكمال اختبار الفيزياء\",\n          \"timestamp\": \"2024-01-15T10:30:00Z\",\n          \"relativeTime\": \"منذ ساعتين\"\n        }\n      ],\n      \"pagination\": {\n        \"page\": 1,\n        \"limit\": 50,\n        \"total\": 150,\n        \"total_pages\": 3\n      }\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Points Page - Page 2",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/points?limit=50&page=2&lang={{locale}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "student",
+                "points"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50"
+                },
+                {
+                  "key": "page",
+                  "value": "2"
+                },
+                {
+                  "key": "lang",
+                  "value": "{{locale}}"
+                }
+              ]
+            },
+            "description": "Get second page of transaction history"
+          },
+          "response": [
+            {
+              "name": "Success Response - Page 2",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{auth_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/student/points?limit=50&page=2&lang={{locale}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["student", "points"],
+                  "query": [
+                    { "key": "limit", "value": "50" },
+                    { "key": "page", "value": "2" },
+                    { "key": "lang", "value": "{{locale}}" }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"locale\": \"en\",\n    \"balance\": {\n      \"total_points\": 1240,\n      \"level\": 5,\n      \"current_streak\": 12,\n      \"longest_streak\": 30\n    },\n    \"level_progress\": {\n      \"current_level\": 5,\n      \"current_level_points\": 240,\n      \"next_level_points\": 2500,\n      \"points_needed\": 1260,\n      \"progress_percentage\": 19\n    },\n    \"statistics\": {\n      \"total_transactions\": 150,\n      \"total_earned\": 2000,\n      \"total_spent\": 760,\n      \"transactions_by_type\": {\n        \"quiz_completed\": {\n          \"count\": 45,\n          \"total_points\": 900\n        }\n      }\n    },\n    \"history\": {\n      \"transactions\": [\n        {\n          \"id\": \"uuid\",\n          \"type\": \"quiz_completed\",\n          \"points\": 15,\n          \"balance_after\": 980,\n          \"description\": \"Completed Math Quiz\",\n          \"timestamp\": \"2024-01-10T08:15:00Z\",\n          \"relativeTime\": \"5 days ago\"\n        }\n      ],\n      \"pagination\": {\n        \"page\": 2,\n        \"limit\": 50,\n        \"total\": 150,\n        \"total_pages\": 3\n      }\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Points Page - Limited History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/points?limit=10&page=1&lang={{locale}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "student",
+                "points"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "description": "Get only 10 recent transactions"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "lang",
+                  "value": "{{locale}}"
+                }
+              ]
+            },
+            "description": "Get points page with limited transaction history (10 items)"
+          },
+          "response": [
+            {
+              "name": "Success Response - Limited",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{auth_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/student/points?limit=10&page=1&lang={{locale}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["student", "points"],
+                  "query": [
+                    { "key": "limit", "value": "10" },
+                    { "key": "page", "value": "1" },
+                    { "key": "lang", "value": "{{locale}}" }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"locale\": \"en\",\n    \"balance\": {\n      \"total_points\": 1240,\n      \"level\": 5,\n      \"current_streak\": 12,\n      \"longest_streak\": 30\n    },\n    \"level_progress\": {\n      \"current_level\": 5,\n      \"current_level_points\": 240,\n      \"next_level_points\": 2500,\n      \"points_needed\": 1260,\n      \"progress_percentage\": 19\n    },\n    \"statistics\": {\n      \"total_transactions\": 150,\n      \"total_earned\": 2000,\n      \"total_spent\": 760,\n      \"transactions_by_type\": {\n        \"quiz_completed\": {\n          \"count\": 45,\n          \"total_points\": 900\n        }\n      }\n    },\n    \"history\": {\n      \"transactions\": [\n        {\n          \"id\": \"uuid\",\n          \"type\": \"quiz_completed\",\n          \"points\": 20,\n          \"balance_after\": 1240,\n          \"description\": \"Completed Physics Quiz\",\n          \"timestamp\": \"2024-01-15T10:30:00Z\",\n          \"relativeTime\": \"2 hours ago\"\n        }\n      ],\n      \"pagination\": {\n        \"page\": 1,\n        \"limit\": 10,\n        \"total\": 150,\n        \"total_pages\": 15\n      }\n    }\n  }\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Endpoints for the Points page showing balance, level progress, and transaction history"
+    },
+    {
+      "name": "2. Streak Page",
+      "item": [
+        {
+          "name": "Get Streak Page (English)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/streak?days=30&lang=en",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "student",
+                "streak"
+              ],
+              "query": [
+                {
+                  "key": "days",
+                  "value": "30",
+                  "description": "Number of days to look back (7-365)"
+                },
+                {
+                  "key": "lang",
+                  "value": "en",
+                  "description": "Locale: en or ar"
+                }
+              ]
+            },
+            "description": "Get comprehensive streak page data including current streak, milestones, calendar view, and history.\n\n**Response includes:**\n- Current streak (days, start date, last activity)\n- Longest streak\n- Milestones (upcoming and achieved with progress)\n- Calendar data (activity for last N days)\n- Streak bonus history\n- Statistics"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{auth_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/student/streak?days=30&lang=en",
+                  "host": ["{{base_url}}"],
+                  "path": ["student", "streak"],
+                  "query": [
+                    { "key": "days", "value": "30" },
+                    { "key": "lang", "value": "en" }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"locale\": \"en\",\n    \"current_streak\": {\n      \"days\": 12,\n      \"started_at\": \"2024-01-03\",\n      \"last_activity\": \"2024-01-15\",\n      \"freeze_count\": 0\n    },\n    \"longest_streak\": {\n      \"days\": 30\n    },\n    \"milestones\": {\n      \"upcoming\": [\n        {\n          \"days\": 30,\n          \"name\": \"One Month\",\n          \"bonus\": 200,\n          \"days_remaining\": 18,\n          \"progress\": 40\n        }\n      ],\n      \"achieved\": [\n        {\n          \"days\": 7,\n          \"name\": \"One Week\",\n          \"bonus\": 50,\n          \"achieved\": true,\n          \"achieved_date\": \"2024-01-10\"\n        }\n      ]\n    },\n    \"calendar\": {\n      \"days\": 30,\n      \"data\": {\n        \"2024-01-15\": {\n          \"date\": \"2024-01-15\",\n          \"has_activity\": true,\n          \"study_minutes\": 120,\n          \"mood\": \"good\",\n          \"energy_level\": 4\n        },\n        \"2024-01-14\": {\n          \"date\": \"2024-01-14\",\n          \"has_activity\": true,\n          \"study_minutes\": 90,\n          \"mood\": \"great\",\n          \"energy_level\": 5\n        }\n      },\n      \"total_days_active\": 25,\n      \"average_study_minutes\": 105\n    },\n    \"history\": [\n      {\n        \"days\": 7,\n        \"bonus_points\": 50,\n        \"timestamp\": \"2024-01-10T00:00:00Z\",\n        \"relativeTime\": \"5 days ago\"\n      }\n    ],\n    \"statistics\": {\n      \"total_days_active\": 25,\n      \"longest_streak\": 30,\n      \"current_streak\": 12,\n      \"total_bonus_points\": 50\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Streak Page (Arabic)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/streak?days=30&lang=ar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "student",
+                "streak"
+              ],
+              "query": [
+                {
+                  "key": "days",
+                  "value": "30"
+                },
+                {
+                  "key": "lang",
+                  "value": "ar"
+                }
+              ]
+            },
+            "description": "Get streak page data in Arabic"
+          },
+          "response": [
+            {
+              "name": "Success Response (Arabic)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{auth_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/student/streak?days=30&lang=ar",
+                  "host": ["{{base_url}}"],
+                  "path": ["student", "streak"],
+                  "query": [
+                    { "key": "days", "value": "30" },
+                    { "key": "lang", "value": "ar" }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"locale\": \"ar\",\n    \"current_streak\": {\n      \"days\": 12,\n      \"started_at\": \"2024-01-03\",\n      \"last_activity\": \"2024-01-15\",\n      \"freeze_count\": 0\n    },\n    \"longest_streak\": {\n      \"days\": 30\n    },\n    \"milestones\": {\n      \"upcoming\": [\n        {\n          \"days\": 30,\n          \"name\": \"شهر واحد\",\n          \"bonus\": 200,\n          \"days_remaining\": 18,\n          \"progress\": 40\n        }\n      ],\n      \"achieved\": [\n        {\n          \"days\": 7,\n          \"name\": \"أسبوع واحد\",\n          \"bonus\": 50,\n          \"achieved\": true,\n          \"achieved_date\": \"2024-01-10\"\n        }\n      ]\n    },\n    \"calendar\": {\n      \"days\": 30,\n      \"data\": {\n        \"2024-01-15\": {\n          \"date\": \"2024-01-15\",\n          \"has_activity\": true,\n          \"study_minutes\": 120,\n          \"mood\": \"good\",\n          \"energy_level\": 4\n        }\n      },\n      \"total_days_active\": 25,\n      \"average_study_minutes\": 105\n    },\n    \"history\": [\n      {\n        \"days\": 7,\n        \"bonus_points\": 50,\n        \"timestamp\": \"2024-01-10T00:00:00Z\",\n        \"relativeTime\": \"منذ 5 أيام\"\n      }\n    ],\n    \"statistics\": {\n      \"total_days_active\": 25,\n      \"longest_streak\": 30,\n      \"current_streak\": 12,\n      \"total_bonus_points\": 50\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Streak Page - 7 Days",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/streak?days=7&lang={{locale}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "student",
+                "streak"
+              ],
+              "query": [
+                {
+                  "key": "days",
+                  "value": "7",
+                  "description": "Last 7 days calendar view"
+                },
+                {
+                  "key": "lang",
+                  "value": "{{locale}}"
+                }
+              ]
+            },
+            "description": "Get streak page with 7-day calendar view"
+          },
+          "response": [
+            {
+              "name": "Success Response - 7 Days",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{auth_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/student/streak?days=7&lang={{locale}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["student", "streak"],
+                  "query": [
+                    { "key": "days", "value": "7" },
+                    { "key": "lang", "value": "{{locale}}" }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"locale\": \"en\",\n    \"current_streak\": {\n      \"days\": 7,\n      \"started_at\": \"2024-01-09\",\n      \"last_activity\": \"2024-01-15\",\n      \"freeze_count\": 0\n    },\n    \"longest_streak\": {\n      \"days\": 30\n    },\n    \"milestones\": {\n      \"upcoming\": [\n        {\n          \"days\": 30,\n          \"name\": \"One Month\",\n          \"bonus\": 200,\n          \"days_remaining\": 23,\n          \"progress\": 23\n        }\n      ],\n      \"achieved\": []\n    },\n    \"calendar\": {\n      \"days\": 7,\n      \"data\": {\n        \"2024-01-15\": {\n          \"date\": \"2024-01-15\",\n          \"has_activity\": true,\n          \"study_minutes\": 120,\n          \"mood\": \"good\",\n          \"energy_level\": 4\n        },\n        \"2024-01-14\": {\n          \"date\": \"2024-01-14\",\n          \"has_activity\": true,\n          \"study_minutes\": 90,\n          \"mood\": \"great\",\n          \"energy_level\": 5\n        }\n      },\n      \"total_days_active\": 7,\n      \"average_study_minutes\": 105\n    },\n    \"history\": [],\n    \"statistics\": {\n      \"total_days_active\": 7,\n      \"longest_streak\": 30,\n      \"current_streak\": 7,\n      \"total_bonus_points\": 0\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Streak Page - 90 Days",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/streak?days=90&lang={{locale}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "student",
+                "streak"
+              ],
+              "query": [
+                {
+                  "key": "days",
+                  "value": "90",
+                  "description": "Last 90 days calendar view"
+                },
+                {
+                  "key": "lang",
+                  "value": "{{locale}}"
+                }
+              ]
+            },
+            "description": "Get streak page with 90-day calendar view"
+          },
+          "response": [
+            {
+              "name": "Success Response - 90 Days",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{auth_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/student/streak?days=90&lang={{locale}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["student", "streak"],
+                  "query": [
+                    { "key": "days", "value": "90" },
+                    { "key": "lang", "value": "{{locale}}" }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"locale\": \"en\",\n    \"current_streak\": {\n      \"days\": 12,\n      \"started_at\": \"2024-01-03\",\n      \"last_activity\": \"2024-01-15\",\n      \"freeze_count\": 0\n    },\n    \"longest_streak\": {\n      \"days\": 30\n    },\n    \"milestones\": {\n      \"upcoming\": [\n        {\n          \"days\": 30,\n          \"name\": \"One Month\",\n          \"bonus\": 200,\n          \"days_remaining\": 18,\n          \"progress\": 40\n        }\n      ],\n      \"achieved\": [\n        {\n          \"days\": 7,\n          \"name\": \"One Week\",\n          \"bonus\": 50,\n          \"achieved\": true,\n          \"achieved_date\": \"2024-01-10\"\n        }\n      ]\n    },\n    \"calendar\": {\n      \"days\": 90,\n      \"data\": {\n        \"2024-01-15\": {\n          \"date\": \"2024-01-15\",\n          \"has_activity\": true,\n          \"study_minutes\": 120,\n          \"mood\": \"good\",\n          \"energy_level\": 4\n        }\n      },\n      \"total_days_active\": 65,\n      \"average_study_minutes\": 95\n    },\n    \"history\": [\n      {\n        \"days\": 7,\n        \"bonus_points\": 50,\n        \"timestamp\": \"2024-01-10T00:00:00Z\",\n        \"relativeTime\": \"5 days ago\"\n      }\n    ],\n    \"statistics\": {\n      \"total_days_active\": 65,\n      \"longest_streak\": 30,\n      \"current_streak\": 12,\n      \"total_bonus_points\": 50\n    }\n  }\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Endpoints for the Streak page showing current streak, milestones, calendar, and history"
+    },
+    {
+      "name": "3. Badges Page",
+      "item": [
+        {
+          "name": "Get Badges Page (All)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/badges?lang=en",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "student",
+                "badges"
+              ],
+              "query": [
+                {
+                  "key": "lang",
+                  "value": "en",
+                  "description": "Locale: en or ar"
+                }
+              ]
+            },
+            "description": "Get comprehensive badges page data including all badges, progress tracking, and categories.\n\n**Response includes:**\n- Statistics (total, earned, completion rate)\n- Categories list\n- Achievements grouped by category\n- Progress tracking for each badge\n- Recent earned badges"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{auth_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/student/badges?lang=en",
+                  "host": ["{{base_url}}"],
+                  "path": ["student", "badges"],
+                  "query": [
+                    { "key": "lang", "value": "en" }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"locale\": \"en\",\n    \"statistics\": {\n      \"total_achievements\": 20,\n      \"earned_count\": 8,\n      \"remaining_count\": 12,\n      \"completion_rate\": 40\n    },\n    \"categories\": [\"quiz\", \"streak\", \"points\", \"course\"],\n    \"achievements_by_category\": {\n      \"quiz\": {\n        \"category\": \"quiz\",\n        \"total\": 5,\n        \"earned\": 2,\n        \"achievements\": [\n          {\n            \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n            \"name\": \"First Steps\",\n            \"description\": \"Complete your first quiz\",\n            \"icon\": \"🏆\",\n            \"category\": \"quiz\",\n            \"points_reward\": 10,\n            \"requirement_type\": \"quiz_count\",\n            \"requirement_value\": 1,\n            \"is_earned\": true,\n            \"progress\": {\n              \"current\": 1,\n              \"target\": 1,\n              \"percentage\": 100\n            },\n            \"unlocked_at\": \"2024-01-10T00:00:00Z\"\n          },\n          {\n            \"id\": \"550e8400-e29b-41d4-a716-446655440001\",\n            \"name\": \"Quiz Enthusiast\",\n            \"description\": \"Complete 10 quizzes\",\n            \"icon\": \"⭐\",\n            \"category\": \"quiz\",\n            \"points_reward\": 50,\n            \"requirement_type\": \"quiz_count\",\n            \"requirement_value\": 10,\n            \"is_earned\": false,\n            \"progress\": {\n              \"current\": 5,\n              \"target\": 10,\n              \"percentage\": 50\n            },\n            \"unlocked_at\": null\n          }\n        ]\n      },\n      \"streak\": {\n        \"category\": \"streak\",\n        \"total\": 3,\n        \"earned\": 1,\n        \"achievements\": [\n          {\n            \"id\": \"550e8400-e29b-41d4-a716-446655440003\",\n            \"name\": \"On Fire\",\n            \"description\": \"Maintain a 7-day streak\",\n            \"icon\": \"🔥\",\n            \"category\": \"streak\",\n            \"points_reward\": 30,\n            \"requirement_type\": \"streak_days\",\n            \"requirement_value\": 7,\n            \"is_earned\": true,\n            \"progress\": {\n              \"current\": 12,\n              \"target\": 7,\n              \"percentage\": 100\n            },\n            \"unlocked_at\": \"2024-01-10T00:00:00Z\"\n          }\n        ]\n      }\n    },\n    \"recent_earned\": [\n      {\n        \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n        \"name\": \"First Steps\",\n        \"description\": \"Complete your first quiz\",\n        \"icon\": \"🏆\",\n        \"category\": \"quiz\",\n        \"points_reward\": 10,\n        \"unlocked_at\": \"2024-01-10T00:00:00Z\",\n        \"relativeTime\": \"5 days ago\"\n      }\n    ],\n    \"all_achievements\": []\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Badges Page (Arabic)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/badges?lang=ar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "student",
+                "badges"
+              ],
+              "query": [
+                {
+                  "key": "lang",
+                  "value": "ar"
+                }
+              ]
+            },
+            "description": "Get badges page data in Arabic"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Badges Page - Quiz Category",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/badges?category=quiz&lang={{locale}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "student",
+                "badges"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "quiz",
+                  "description": "Filter by category: quiz, streak, points, course"
+                },
+                {
+                  "key": "lang",
+                  "value": "{{locale}}"
+                }
+              ]
+            },
+            "description": "Get badges filtered by quiz category"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Badges Page - Streak Category",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/badges?category=streak&lang={{locale}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "student",
+                "badges"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "streak"
+                },
+                {
+                  "key": "lang",
+                  "value": "{{locale}}"
+                }
+              ]
+            },
+            "description": "Get badges filtered by streak category"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Badges Page - Points Category",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/badges?category=points&lang={{locale}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "student",
+                "badges"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "points"
+                },
+                {
+                  "key": "lang",
+                  "value": "{{locale}}"
+                }
+              ]
+            },
+            "description": "Get badges filtered by points category"
+          },
+          "response": []
+        }
+      ],
+      "description": "Endpoints for the Badges page showing earned badges, available badges, and progress tracking"
+    },
+    {
+      "name": "4. Home Page (Reference)",
+      "item": [
+        {
+          "name": "Get Home Page",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/home?limit=10&days=7&lang={{locale}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "home"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "description": "Recent activities limit"
+                },
+                {
+                  "key": "days",
+                  "value": "7",
+                  "description": "Days to look back"
+                },
+                {
+                  "key": "lang",
+                  "value": "{{locale}}"
+                }
+              ]
+            },
+            "description": "Get home page data (includes user info, statistics, today's plan, and recent activities)"
+          },
+          "response": []
+        }
+      ],
+      "description": "Reference endpoint for the home page"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auto-detect locale from Accept-Language header if not set",
+          "if (!pm.variables.get('locale')) {",
+          "    pm.variables.set('locale', 'en');",
+          "}"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auto-save auth token from login response",
+          "if (pm.response.code === 200) {",
+          "    try {",
+          "        const jsonData = pm.response.json();",
+          "        if (jsonData.token || jsonData.data?.token) {",
+          "            pm.variables.set('auth_token', jsonData.token || jsonData.data.token);",
+          "        }",
+          "    } catch (e) {",
+          "        // Not JSON response",
+          "    }",
+          "}",
+          "",
+          "// Validate response structure",
+          "pm.test('Status code is 200', function () {",
+          "    pm.response.to.have.status(200);",
+          "});",
+          "",
+          "pm.test('Response has success field', function () {",
+          "    const jsonData = pm.response.json();",
+          "    pm.expect(jsonData).to.have.property('success');",
+          "});",
+          "",
+          "pm.test('Response has data field', function () {",
+          "    const jsonData = pm.response.json();",
+          "    pm.expect(jsonData).to.have.property('data');",
+          "});"
+        ]
+      }
+    }
+  ]
+}

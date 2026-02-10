@@ -1,0 +1,297 @@
+{
+  "info": {
+    "name": "Parent-Student Linking API",
+    "description": "API endpoints for parent-student linking with QR codes and 6-character alphanumeric codes",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "supabase_url",
+      "value": "https://your-project.supabase.co",
+      "type": "string"
+    },
+    {
+      "key": "supabase_anon_key",
+      "value": "your-anon-key",
+      "type": "string"
+    },
+    {
+      "key": "student_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "parent_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "qr_data",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "link_code",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Generate Student Link (QR + Code)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Store the QR data and link code for subsequent tests",
+              "if (pm.response.code === 200) {",
+              "    const response = pm.response.json();",
+              "    pm.collectionVariables.set('qr_data', response.qr_data);",
+              "    pm.collectionVariables.set('link_code', response.link_code);",
+              "    ",
+              "    pm.test('Status code is 200', () => {",
+              "        pm.response.to.have.status(200);",
+              "    });",
+              "    ",
+              "    pm.test('Response contains qr_data', () => {",
+              "        pm.expect(response).to.have.property('qr_data');",
+              "        pm.expect(response.qr_data).to.include('FISLINK:v1:');",
+              "    });",
+              "    ",
+              "    pm.test('Response contains link_code', () => {",
+              "        pm.expect(response).to.have.property('link_code');",
+              "        pm.expect(response.link_code).to.have.lengthOf(6);",
+              "    });",
+              "    ",
+              "    pm.test('Expires in 5 minutes', () => {",
+              "        pm.expect(response.expires_in_minutes).to.equal(5);",
+              "    });",
+              "    ",
+              "    console.log('QR Data:', response.qr_data);",
+              "    console.log('Link Code:', response.link_code);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student_token}}",
+            "type": "text"
+          },
+          {
+            "key": "apikey",
+            "value": "{{supabase_anon_key}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": {
+          "raw": "{{supabase_url}}/functions/v1/generate-student-link",
+          "host": ["{{supabase_url}}"],
+          "path": ["functions", "v1", "generate-student-link"]
+        },
+        "description": "Generate a QR code and 6-character link code for student linking. Requires student authentication."
+      },
+      "response": []
+    },
+    {
+      "name": "2. Verify Link with QR Code",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 200) {",
+              "    const response = pm.response.json();",
+              "    ",
+              "    pm.test('Status code is 200', () => {",
+              "        pm.response.to.have.status(200);",
+              "    });",
+              "    ",
+              "    pm.test('Successfully linked message', () => {",
+              "        pm.expect(response.message).to.include('Successfully linked');",
+              "    });",
+              "    ",
+              "    pm.test('Response contains link_id', () => {",
+              "        pm.expect(response).to.have.property('link_id');",
+              "    });",
+              "    ",
+              "    pm.test('Response contains student info', () => {",
+              "        pm.expect(response).to.have.property('student');",
+              "        pm.expect(response.student).to.have.property('id');",
+              "        pm.expect(response.student).to.have.property('name');",
+              "    });",
+              "    ",
+              "    console.log('Link created:', response.link_id);",
+              "    console.log('Student:', response.student);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{parent_token}}",
+            "type": "text"
+          },
+          {
+            "key": "apikey",
+            "value": "{{supabase_anon_key}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"qr_data\": \"{{qr_data}}\"\n}"
+        },
+        "url": {
+          "raw": "{{supabase_url}}/functions/v1/verify-student-link",
+          "host": ["{{supabase_url}}"],
+          "path": ["functions", "v1", "verify-student-link"]
+        },
+        "description": "Verify and create parent-student link using QR code. Requires parent authentication."
+      },
+      "response": []
+    },
+    {
+      "name": "3. Verify Link with Code (Manual Entry)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 200) {",
+              "    const response = pm.response.json();",
+              "    ",
+              "    pm.test('Status code is 200', () => {",
+              "        pm.response.to.have.status(200);",
+              "    });",
+              "    ",
+              "    pm.test('Successfully linked message', () => {",
+              "        pm.expect(response.message).to.include('Successfully linked');",
+              "    });",
+              "    ",
+              "    pm.test('Response contains link_id', () => {",
+              "        pm.expect(response).to.have.property('link_id');",
+              "    });",
+              "    ",
+              "    pm.test('Response contains student info', () => {",
+              "        pm.expect(response).to.have.property('student');",
+              "    });",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{parent_token}}",
+            "type": "text"
+          },
+          {
+            "key": "apikey",
+            "value": "{{supabase_anon_key}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"link_code\": \"{{link_code}}\"\n}"
+        },
+        "url": {
+          "raw": "{{supabase_url}}/functions/v1/verify-student-link",
+          "host": ["{{supabase_url}}"],
+          "path": ["functions", "v1", "verify-student-link"]
+        },
+        "description": "Verify and create parent-student link using 6-character code. Requires parent authentication."
+      },
+      "response": []
+    },
+    {
+      "name": "4. Get Linked Accounts",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 200) {",
+              "    const response = pm.response.json();",
+              "    ",
+              "    pm.test('Status code is 200', () => {",
+              "        pm.response.to.have.status(200);",
+              "    });",
+              "    ",
+              "    pm.test('Response contains linked_accounts', () => {",
+              "        pm.expect(response).to.have.property('linked_accounts');",
+              "        pm.expect(response.linked_accounts).to.have.property('students');",
+              "        pm.expect(response.linked_accounts).to.have.property('parents');",
+              "        pm.expect(response.linked_accounts).to.have.property('total');",
+              "    });",
+              "    ",
+              "    console.log('Total linked accounts:', response.linked_accounts.total);",
+              "    console.log('Students:', response.linked_accounts.students.length);",
+              "    console.log('Parents:', response.linked_accounts.parents.length);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{parent_token}}",
+            "type": "text",
+            "description": "Can use either student_token or parent_token"
+          },
+          {
+            "key": "apikey",
+            "value": "{{supabase_anon_key}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{supabase_url}}/functions/v1/get-linked-accounts",
+          "host": ["{{supabase_url}}"],
+          "path": ["functions", "v1", "get-linked-accounts"]
+        },
+        "description": "Get all linked accounts for the authenticated user (both as parent and as student)"
+      },
+      "response": []
+    }
+  ]
+}
